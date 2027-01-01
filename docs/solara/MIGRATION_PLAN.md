@@ -4,7 +4,7 @@
 
 Apply the Solara aesthetic to the current desktop and mobile screens. Cover colors, contrast, tonal surfaces, typography, density, radii, borders, focus and existing controls. Keep the current structure, navigation, visible product identity, charts, widgets, data and behavior. The earlier mockup's chart ideas and product changes are reference material for a separate decision.
 
-**Solara C v2 — Cobalt** is the approved visual reference. Download the approved HTML from [LUI-14](https://linear.app/luisangelum/issue/LUI-14) and open its visual guide for color roles, typography, spacing and component states. The brand accent is `#2549D4` in light mode and `#AAB9FF` in dark mode. The [original Solara C v2 guide](https://linear.app/luisangelum/document/guia-visual-solara-lui-13-a95a76e503f2) documents the earlier exploration and layout. Validate token values and contrast on the actual surfaces during implementation.
+**Solara C v2 — Cobalt** is the approved visual reference. Open the [approved HTML](solara-c-v2-cobalt.html) in a browser and select **Guía visual** for color roles, typography, spacing and component states. This file is an exact copy of the approved attachment in [LUI-14](https://linear.app/luisangelum/issue/LUI-14). The brand accent is `#2549D4` in light mode and `#AAB9FF` in dark mode. The [original Solara C v2 guide](https://linear.app/luisangelum/document/guia-visual-solara-lui-13-a95a76e503f2) documents the earlier exploration and layout. Validate token values and contrast on the actual surfaces during implementation.
 
 | Order | Linear task | Scope |
 | --- | --- | --- |
