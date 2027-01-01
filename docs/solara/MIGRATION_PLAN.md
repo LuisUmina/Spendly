@@ -13,4 +13,6 @@ Apply the Solara aesthetic to the current desktop and mobile screens. Cover colo
 | 3 | [LUI-16](https://linear.app/luisangelum/issue/LUI-16) | Apply the theme and style existing mobile components through Framework7. |
 | 4 | [LUI-17](https://linear.app/luisangelum/issue/LUI-17) | Review the full visual migration in both themes, including keyboard focus, responsive layouts, text sizes and the existing graphics and preferences. |
 
-Desktop and mobile can proceed in parallel once the tokens are available. Run scoped visual and accessibility checks with each change. The September GitHub issues were removed when work moved to Linear. Their repository drafts remain as historical reference.
+Begin LUI-15 after the LUI-14 review and approval. Run `$impeccable critique` on each screen covered by LUI-15 and LUI-16. In LUI-17, run `$impeccable audit` before `$impeccable polish`. Use the approved Cobalt guide as the reference when deciding which findings to act on.
+
+The September GitHub issues were removed when work moved to Linear. Their repository drafts remain as historical reference.
