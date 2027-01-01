@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-screen="dashboard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solara C v2 | Azul cobalto</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect fill='%232549D4' width='24' height='24' rx='6'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23E1E8FF'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search);
+      if (p.get("capture") === "1") document.documentElement.classList.add("capture");
+      if (p.get("theme") === "dark" || p.get("theme") === "light") {
+        document.documentElement.setAttribute("data-theme", p.get("theme"));
+      }
+      if (p.get("screen")) document.documentElement.setAttribute("data-screen", p.get("screen"));
+    })();
+  </script>
+  <style>
+    /* Solara C v2. Material 3 tonal surfaces with cobalt accents. */
+    :root {
+      --md-ref-primary: #2549D4;
+      --font: Roboto, "Segoe UI", system-ui, sans-serif;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+      --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+      --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-lg: 20px; --r-xl: 28px; --r-full: 999px;
+      --rail: 88px; --reviewer: 52px; --topbar: 64px;
+      --cat-food: #2B648B; --cat-clothing: #65549C; --cat-utilities: #386E69;
+      --cat-transport: #795B76; --cat-entertainment: #3D62B0;
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #F5F6F8;
+      --surf: #F5F6F8;
+      --surf-dim: #E8EBF0;
+      --lowest: #FFFFFF;
+      --low: #ECEFF4;
+      --cont: #EFF1F5;
+      --high: #E8ECF3;
+      --highest: #E0E5EF;
+      --ink: #161B26;
+      --ink-mid: #384253;
+      --ink-soft: #505C70;
+      --outline: #68768C;
+      --outline-var: #CCD3DF;
+      --primary: #2549D4;
+      --on-primary: #FFFFFF;
+      --primary-c: #E1E8FF;
+      --on-primary-c: #1D36A1;
+      --secondary: #475670;
+      --secondary-c: #E5EAFA;
+      --on-secondary-c: #283958;
+      --tertiary: #45576C;
+      --tertiary-c: #E2E9F3;
+      --error: #A53042;
+      --on-error: #FFFFFF;
+      --error-c: #FBE5EA;
+      --on-error-c: #7D2533;
+      --income: #116044;
+      --income-c: #E0F2E9;
+      --on-income-c: #134C38;
+      --expense: #A52F43;
+      --expense-c: #FBE5EA;
+      --on-expense-c: #7D2533;
+      --warn: #7D481B;
+      --warn-c: #F8E9DA;
+      --on-warn-c: #653415;
+      --ok: #116044;
+      --ok-c: #E0F2E9;
+      --shadow: 0 1px 2px #161B260D, 0 8px 24px #161B260A;
+      --bezel: #202632;
+      --phone-status: #161B26;
+      --scrim: #161B2652;
+      --fab-shadow: 0 4px 12px #2549D438;
+      --reviewer-bg: #171D2B;
+      --reviewer-ink: #EBEFF8;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #111318;
+      --surf: #111318;
+      --surf-dim: #0C0E13;
+      --lowest: #0C0E13;
+      --low: #171A21;
+      --cont: #1D2028;
+      --high: #272B36;
+      --highest: #303543;
+      --ink: #F1F3F8;
+      --ink-mid: #C2C9D7;
+      --ink-soft: #A8B1C3;
+      --outline: #8390A6;
+      --outline-var: #414959;
+      --primary: #AAB9FF;
+      --on-primary: #15235B;
+      --primary-c: #202D59;
+      --on-primary-c: #DCE3FF;
+      --secondary: #BEC9E2;
+      --secondary-c: #2C354D;
+      --on-secondary-c: #DEE7FB;
+      --tertiary: #B5C3D7;
+      --tertiary-c: #283343;
+      --error: #FFACB8;
+      --on-error: #521423;
+      --error-c: #48242D;
+      --on-error-c: #FFD7DF;
+      --income: #84D8AD;
+      --income-c: #203B31;
+      --on-income-c: #BCEBD3;
+      --expense: #FFABB9;
+      --expense-c: #48242D;
+      --on-expense-c: #FFD7DF;
+      --warn: #FFBE89;
+      --warn-c: #432E24;
+      --on-warn-c: #FFDBC0;
+      --ok: #84D8AD;
+      --ok-c: #203B31;
+      --shadow: 0 1px 0 rgba(255,255,255,.04), 0 8px 24px rgba(0,0,0,.40);
+      --bezel: #0C0E13;
+      --phone-status: #F1F3F8;
+      --scrim: rgba(0, 0, 0, .5);
+      --fab-shadow: 0 4px 16px rgba(0, 0, 0, .45);
+      --reviewer-bg: #0D1017;
+      --reviewer-ink: #EBEFF8;
+      --cat-food: #8CBCE1; --cat-clothing: #C1AFE9; --cat-utilities: #88C9BE;
+      --cat-transport: #D2AED1; --cat-entertainment: #A7BBFF;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 20px;
+      font-optical-sizing: auto;
+      letter-spacing: 0.15px;
+      overflow: hidden;
+    }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+    h1, h2, h3, p { margin: 0; }
+    svg { display: block; }
+
+    .reviewer {
+      height: var(--reviewer);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 16px;
+      background: var(--reviewer-bg);
+      color: var(--reviewer-ink);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      position: relative;
+      z-index: 20;
+    }
+    .reviewer .mark {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 600; letter-spacing: .2px; white-space: nowrap;
+    }
+    .reviewer .mark small {
+      font-weight: 500; opacity: .7; font-size: 12px; letter-spacing: .3px;
+    }
+    .switcher, .theme-seg {
+      display: flex; background: rgba(255,255,255,.08); border-radius: 20px; padding: 3px; gap: 2px;
+    }
+    .switcher { margin-left: auto; }
+    .switcher button, .theme-seg button {
+      border: 0; background: transparent; color: inherit; opacity: .78;
+      padding: 6px 12px; border-radius: 17px; font-size: 12px; font-weight: 500;
+      letter-spacing: .2px;
+    }
+    .switcher button[aria-pressed="true"], .theme-seg button[aria-pressed="true"] {
+      background: #FFDCB8; color: #2C1600; opacity: 1;
+    }
+    html.capture .reviewer { display: none; }
+    html.capture body { overflow: hidden; }
+    html.capture .app { height: 100%; }
+    html.capture[data-screen="mobile"] .mobile-stage { padding: 28px; }
+    html[data-theme="dark"] .rail-fab,
+    html[data-theme="dark"] .m-nav .m-fab {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    html[data-theme="dark"] .brand .sun,
+    html[data-theme="dark"] .m-word .sun,
+    html[data-theme="dark"] .avatar {
+      background: var(--highest);
+      color: var(--primary);
+    }
+    html[data-theme="dark"] .tile-bal,
+    html[data-theme="dark"] .tile-net {
+      background: var(--high);
+      color: var(--ink);
+    }
+    html[data-theme="dark"] .tile-bal .value { color: var(--primary); }
+    html[data-theme="dark"] .insight {
+      background: var(--ok-c);
+      color: var(--on-income-c);
+    }
+    html[data-theme="dark"] .m-hero {
+      background: var(--cont);
+      color: var(--ink);
+      border: 1px solid var(--outline-var);
+    }
+    html[data-theme="dark"] .m-hero .kicker { color: var(--ink-soft); }
+    html[data-theme="dark"] .m-hero .big { color: var(--expense); }
+    html[data-theme="dark"] .m-hero .track { background: var(--highest); }
+    html[data-theme="dark"] .m-hero .bar { background: var(--primary); }
+    html[data-theme="dark"] .chip[aria-pressed="true"] {
+      background: var(--highest);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    html[data-theme="dark"] .rail-item[aria-current="page"] .ico {
+      background: var(--highest);
+      color: var(--primary);
+    }
+    html[data-theme="dark"] .mobile-stage { background: var(--surf-dim); }
+
+    .app {
+      height: calc(100% - var(--reviewer));
+      display: flex;
+    }
+    html.capture .app { height: 100%; }
+
+    .rail {
+      width: var(--rail);
+      flex: none;
+      background: var(--low);
+      display: flex; flex-direction: column; align-items: center;
+      padding: 16px 8px 20px;
+      gap: 4px;
+    }
+    .brand {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      margin-bottom: 16px; color: var(--primary);
+      text-decoration: none;
+    }
+    .brand .sun {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--primary-c); color: var(--on-primary-c);
+      display: grid; place-items: center;
+    }
+    .brand span { font-weight: 700; font-size: 13px; letter-spacing: .15px; color: var(--ink); }
+    .rail-fab {
+      width: 56px; height: 56px; border: 0; border-radius: 16px;
+      background: var(--primary-c); color: var(--on-primary-c);
+      display: grid; place-items: center; margin: 4px 0 12px;
+      box-shadow: var(--shadow);
+    }
+    .rail-fab:hover { filter: brightness(1.05); }
+    .rail-item {
+      width: 72px; border: 0; background: transparent; color: var(--ink-mid);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 8px 0; border-radius: 16px;
+      font-size: 11px; font-weight: 500; letter-spacing: .3px;
+    }
+    .rail-item .ico {
+      width: 56px; height: 32px; border-radius: 16px;
+      display: grid; place-items: center;
+    }
+    .rail-item[aria-current="page"] { color: var(--ink); }
+    .rail-item[aria-current="page"] .ico { background: var(--secondary-c); color: var(--on-secondary-c); }
+    .rail-item:hover .ico { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+    .rail-spacer { flex: 1; }
+
+    .main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--surf); }
+    .topbar {
+      height: var(--topbar); flex: none;
+      display: flex; align-items: center; gap: 12px;
+      padding: 0 28px 0 8px;
+    }
+    .topbar h1 { font-size: 22px; line-height: 28px; font-weight: 500; letter-spacing: 0; }
+    .period-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--high); color: var(--ink);
+      border: 0; border-radius: 8px; padding: 6px 12px;
+      font-size: 13px; font-weight: 500;
+    }
+    .search {
+      margin-left: auto; display: flex; align-items: center; gap: 8px;
+      background: var(--high); border-radius: 28px; padding: 0 16px;
+      width: 280px; height: 40px; color: var(--ink-soft);
+    }
+    .search input {
+      border: 0; background: transparent; outline: none; width: 100%;
+      color: var(--ink); font-size: 14px;
+    }
+    .icon-btn {
+      width: 40px; height: 40px; border: 0; border-radius: 20px;
+      background: transparent; color: var(--ink-mid);
+      display: grid; place-items: center;
+    }
+    .icon-btn:hover { background: var(--high); }
+    .avatar {
+      width: 32px; height: 32px; border-radius: 16px; border: 0;
+      background: var(--primary-c); color: var(--on-primary-c);
+      font-weight: 600; font-size: 13px;
+    }
+
+    html[data-screen="statistics"] .topbar .search { visibility: hidden; }
+    .page { display: none; flex: 1; overflow: auto; padding: 0 24px 20px; }
+    html[data-screen="dashboard"] #page-dashboard,
+    html[data-screen="transactions"] #page-transactions,
+    html[data-screen="statistics"] #page-statistics { display: block; }
+    html[data-screen="mobile"] .desktop-only { display: none; }
+    html[data-screen="mobile"] .mobile-stage { display: flex; }
+    html:not([data-screen="mobile"]) .mobile-stage { display: none; }
+
+    .card {
+      background: var(--lowest);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow);
+      border: 1px solid color-mix(in srgb, var(--outline-var) 55%, transparent);
+    }
+    html[data-theme="dark"] .card {
+      background: var(--cont);
+      box-shadow: none;
+      border-color: var(--outline-var);
+    }
+    .card-pad { padding: 16px 18px; }
+    .card-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 500; letter-spacing: .1px;
+      margin-bottom: 12px; color: var(--ink);
+    }
+    .card-title .sub { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+
+    .kicker {
+      font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1, "ss01" 1;
+      letter-spacing: -0.2px;
+    }
+    .amount-in { color: var(--income); }
+    .amount-out { color: var(--expense); }
+    .amount-brand { color: var(--primary); }
+
+    /* Dashboard */
+    .dash-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 10px;
+    }
+    .dash-head p { color: var(--ink-mid); margin-top: 2px; max-width: 62ch; }
+    .insight {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--primary-c); color: var(--on-primary-c);
+      border-radius: 16px; padding: 10px 14px; font-size: 13px; font-weight: 500;
+    }
+    .insight.warn { background: var(--warn-c); color: var(--on-warn-c); }
+
+    .tiles {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px;
+    }
+    .tile {
+      border-radius: var(--r-lg); padding: 12px 16px 12px; min-height: 88px;
+      display: flex; flex-direction: column; gap: 4px; position: relative; overflow: hidden;
+    }
+    .tile .kicker { display: flex; align-items: center; gap: 6px; }
+    .tile .value { font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.4px; }
+    .tile .hint { font-size: 12px; font-weight: 500; opacity: .82; }
+    .tile-in { background: var(--income-c); color: var(--on-income-c); }
+    .tile-out { background: var(--expense-c); color: var(--on-expense-c); }
+    .tile-bal { background: var(--primary-c); color: var(--on-primary-c); }
+    .tile-net { background: var(--secondary-c); color: var(--on-secondary-c); }
+
+    .dash-grid {
+      display: grid; grid-template-columns: 1.35fr .95fr; gap: 12px; margin-bottom: 12px;
+    }
+    .dash-bottom {
+      display: grid; grid-template-columns: 320px 1fr; gap: 12px;
+    }
+    .pace-card { margin-bottom: 12px; }
+    .pace-legend {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+      font-size: 12px; font-weight: 500; color: var(--ink-mid);
+    }
+    .pace-legend .line {
+      width: 18px; height: 0; border-top: 2px solid var(--primary); display: inline-block;
+    }
+    .pace-legend .dash {
+      width: 18px; height: 0; border-top: 2px dashed var(--ink-soft); display: inline-block;
+    }
+    .pace-note {
+      margin-top: 8px; font-size: 12px; line-height: 18px; color: var(--ink-mid);
+    }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 8px; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-mid); font-weight: 500; }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; }
+
+    .budget-row { margin-bottom: 10px; }
+    .budget-row:last-child { margin-bottom: 0; }
+    .budget-meta { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 13px; }
+    .budget-meta strong { font-weight: 500; }
+    .budget-meta .right { color: var(--ink-mid); font-variant-numeric: tabular-nums; }
+    .track {
+      height: 8px; background: var(--high); border-radius: 4px; overflow: hidden; position: relative;
+    }
+    html[data-theme="dark"] .track { background: var(--highest); }
+    .bar { height: 100%; border-radius: 4px; }
+    .bar.ok { background: var(--income); }
+    .bar.near { background: var(--warn); }
+    .bar.over { background: var(--expense); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 600; letter-spacing: .2px;
+      padding: 2px 8px; border-radius: 8px;
+    }
+    .badge.ok { background: var(--ok-c); color: var(--ok); }
+    .badge.near { background: var(--warn-c); color: var(--warn); }
+    .badge.over { background: var(--expense-c); color: var(--expense); }
+
+    .acct {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 0; border-bottom: 1px solid var(--outline-var);
+    }
+    .acct:last-child { border-bottom: 0; padding-bottom: 0; }
+    .acct:first-child { padding-top: 0; }
+    .acct-ico {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--secondary-c); color: var(--on-secondary-c);
+      display: grid; place-items: center; flex: none;
+    }
+    .acct .name { font-weight: 500; }
+    .acct .type { font-size: 12px; color: var(--ink-soft); }
+    .acct .bal { margin-left: auto; text-align: right; font-weight: 600; font-size: 15px; }
+
+    .tx {
+      display: grid; grid-template-columns: 40px 1fr auto auto; gap: 12px; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid var(--outline-var);
+    }
+    .tx:last-child { border-bottom: 0; }
+    .tx-ico {
+      width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+    }
+    .tx .desc { font-weight: 500; }
+    .tx .meta { font-size: 12px; color: var(--ink-soft); }
+    .tx .amt { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+    .tx .sign-lab { font-size: 11px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; color: var(--ink-soft); text-align: right; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+    .chip {
+      border: 1px solid var(--outline-var); background: transparent; color: var(--ink);
+      border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--secondary-c); color: var(--on-secondary-c); border-color: transparent;
+    }
+    .chip .count {
+      background: color-mix(in srgb, var(--ink) 10%, transparent);
+      border-radius: 8px; padding: 0 6px; font-size: 11px;
+    }
+
+    .tx-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .tx-toolbar .search { margin-left: 0; width: 320px; background: var(--cont); }
+    html[data-theme="dark"] .tx-toolbar .search { background: var(--high); }
+
+    .date-group { margin: 8px 0 4px; font-size: 12px; font-weight: 600; color: var(--ink-soft); letter-spacing: .3px; }
+    .tx-list.card { padding: 8px 20px 12px; }
+
+    .stats-hero {
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; margin-bottom: 16px;
+    }
+    .total-block { display: flex; flex-direction: column; gap: 8px; }
+    .total-block .big { font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.8px; }
+    .month-bars { height: 120px; }
+
+    /* Mobile */
+    .mobile-stage {
+      flex: 1; align-items: center; justify-content: center;
+      background: var(--surf-dim); padding: 24px;
+    }
+    html[data-theme="dark"] .mobile-stage { background: var(--surf-dim); }
+    .phone {
+      width: 390px; height: 844px; border-radius: 40px;
+      background: var(--bg); color: var(--ink);
+      box-shadow: 0 24px 80px rgba(0,0,0,.28);
+      border: 12px solid var(--bezel);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .notch {
+      position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      width: 118px; height: 28px; background: var(--bezel); border-radius: 16px; z-index: 3;
+    }
+    .status {
+      height: 48px; display: flex; align-items: flex-end; justify-content: space-between;
+      padding: 0 28px 8px; font-size: 12px; font-weight: 600; color: var(--phone-status);
+      flex: none;
+    }
+    .m-app { flex: 1; overflow: auto; padding: 4px 16px 108px; }
+    .m-app::-webkit-scrollbar { width: 0; }
+    .m-word {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+      font-weight: 700; font-size: 18px;
+    }
+    .m-word .sun {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--primary-c); color: var(--on-primary-c);
+      display: grid; place-items: center;
+    }
+    .m-hero {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: 24px; padding: 16px 18px 14px; margin-bottom: 10px;
+    }
+    .m-hero .kicker { color: color-mix(in srgb, var(--on-primary) 75%, transparent); }
+    .m-hero .big { font-size: 32px; line-height: 38px; font-weight: 650; letter-spacing: -0.6px; margin: 4px 0 2px; }
+    .m-card .acct .type { display: none; }
+    .m-card .acct-ico { width: 36px; height: 36px; }
+    .m-hero .sub { font-size: 13px; opacity: .9; }
+    .m-hero .track { background: color-mix(in srgb, var(--on-primary) 22%, transparent); margin-top: 12px; height: 8px; }
+    .m-hero .bar { background: var(--on-primary); }
+    .m-periods { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .m-period { background: var(--lowest); border-radius: 16px; padding: 10px; }
+    html[data-theme="dark"] .m-period { background: var(--cont); }
+    .m-period .lab { font-size: 11px; font-weight: 600; color: var(--ink-soft); }
+    .m-period .v { font-weight: 650; font-size: 13px; margin-top: 6px; }
+    .m-card { background: var(--lowest); border-radius: 20px; padding: 12px 14px; margin-bottom: 10px; }
+    html[data-theme="dark"] .m-card { background: var(--cont); }
+    .m-scrim {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 92px;
+      background: linear-gradient(to top, var(--bg) 55%, transparent);
+      pointer-events: none; z-index: 3;
+    }
+    .m-nav {
+      position: absolute; left: 10px; right: 10px; bottom: 10px;
+      height: 64px; background: var(--high); border-radius: 32px;
+      display: grid; grid-template-columns: 1fr 1fr 56px 1fr 1fr;
+      align-items: center; padding: 0 8px;
+      box-shadow: var(--shadow);
+      z-index: 4;
+    }
+    .m-nav button {
+      border: 0; background: transparent; color: var(--ink-soft);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 10px; font-weight: 500;
+    }
+    .m-nav button.active { color: var(--primary); }
+    .m-nav .m-fab {
+      width: 52px; height: 52px; border-radius: 16px; border: 0;
+      background: var(--primary); color: var(--on-primary);
+      display: grid; place-items: center; margin-top: -18px;
+      box-shadow: var(--fab-shadow);
+    }
+
+    .empty { display: none; } /* never show a broken empty Cash tab */
+
+    @media (max-width: 1180px) {
+      .tiles { grid-template-columns: 1fr 1fr; }
+      .dash-grid, .dash-bottom, .stats-hero { grid-template-columns: 1fr; }
+      .search { width: 200px; }
+    }
+
+    /* Solara C v2: tonal hierarchy and keyboard states for this style review. */
+    :root {
+      --visual-border: color-mix(in srgb, var(--outline-var) 72%, transparent);
+      --focus: var(--primary);
+    }
+    html[data-theme="dark"] { --visual-border: var(--outline-var); }
+    :is(button, input):focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .reviewer :focus-visible { outline-color: #FFDCB8; }
+    .search:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .search input:focus-visible { outline: none; }
+    .search input::placeholder { color: var(--ink-soft); opacity: 1; }
+    .search input { min-width: 0; }
+    .topbar {
+      padding-inline: var(--space-6);
+      border-bottom: 1px solid var(--visual-border);
+    }
+    .topbar h1 { font-weight: 600; letter-spacing: -.025em; }
+    .rail { border-inline-end: 1px solid var(--visual-border); }
+    .page { padding: var(--space-5) var(--space-6) var(--space-6); }
+    .dash-head { margin-bottom: var(--space-4); }
+    .card { border-color: var(--visual-border); }
+    .card-pad { padding: var(--space-5); }
+    .card-title { font-size: 15px; font-weight: 650; }
+    .tiles { gap: var(--space-4); margin-bottom: var(--space-4); }
+    .tile {
+      min-width: 0;
+      min-height: 120px;
+      padding: var(--space-4);
+      border: 1px solid var(--visual-border);
+      gap: var(--space-2);
+    }
+    .tile-in, .tile-out, .tile-net,
+    html[data-theme="dark"] .tile-net { background: var(--lowest); color: var(--ink); }
+    html[data-theme="dark"] .tile-in,
+    html[data-theme="dark"] .tile-out,
+    html[data-theme="dark"] .tile-net { background: var(--cont); }
+    .tile-in .value { color: var(--income); }
+    .tile-out .value { color: var(--expense); }
+    .tile-bal .kicker { color: inherit; }
+    .tile .value { font-size: clamp(22px, 3vw, 34px); line-height: 1.15; letter-spacing: -.035em; }
+    .dash-bottom { gap: var(--space-4); }
+    .m-word { margin-bottom: var(--space-4); }
+    .m-hero { padding: var(--space-5); }
+    .m-hero .big { font-size: clamp(30px, 10vw, 40px); line-height: 1.12; letter-spacing: -.035em; }
+    .m-card, .m-period, .m-nav { border: 1px solid var(--visual-border); }
+    .m-nav button:not(.m-fab) { min-height: 44px; justify-content: center; border-radius: var(--r-sm); }
+    .m-period { min-width: 0; }
+    .m-period .v { letter-spacing: 0; }
+    .m-app { min-height: 0; }
+    .mobile-stage { min-width: 0; min-height: 0; }
+    .phone { max-height: 100%; max-width: 100%; }
+    .tx-toolbar { flex-wrap: wrap; }
+    .tx { min-width: 0; }
+    @media (max-width: 700px) {
+      :root { --rail: 64px; }
+      .reviewer { padding: 0 var(--space-2); gap: var(--space-2); }
+      .reviewer .mark { display: none; }
+      .reviewer .switcher { margin-left: 0; min-width: 0; overflow-x: auto; }
+      .theme-seg { margin-left: auto; flex-shrink: 0; }
+      .switcher button, .theme-seg button { padding-inline: 7px; }
+      .rail { padding-inline: var(--space-1); }
+      .rail-item { width: 100%; }
+      .rail-item .ico, .rail-fab { max-width: 100%; }
+      .topbar, .page { padding-inline: var(--space-3); }
+      .topbar { gap: var(--space-1); }
+      .topbar .search { display: none; }
+      .topbar .icon-btn { margin-left: auto; flex-shrink: 0; }
+      .period-chip { padding-inline: var(--space-2); }
+      .period-chip svg { display: none; }
+      .tile, .card-pad { padding: var(--space-3); }
+      .tiles { gap: var(--space-2); }
+      .tile .value { font-size: clamp(17px, 4vw, 25px); }
+      .mobile-stage, html.capture[data-screen="mobile"] .mobile-stage { padding: 0; }
+      .phone { width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+      .status, .notch { display: none; }
+      .m-app { padding-top: var(--space-4); }
+    }
+    @media (max-width: 480px) {
+      :root { --reviewer: 84px; }
+      .reviewer { flex-wrap: wrap; justify-content: center; align-content: center; gap: var(--space-1); }
+      .reviewer .switcher { justify-content: center; width: 100%; overflow: visible; }
+      .theme-seg { margin-inline: auto; }
+      .switcher button, .theme-seg button { min-height: 30px; }
+      .topbar .period-chip { display: none; }
+      .topbar h1 { font-size: 20px; }
+      .tile .hint { font-size: 11px; }
+      .dash-head { display: block; }
+    }
+
+    /* Solara C v2 · Cobalt proposal */
+    html[data-screen="guide"] #page-guide { display: block; }
+    html[data-screen="guide"] .topbar :is(.search, .period-chip, .avatar) { display: none; }
+    html[data-screen="guide"] .topbar .icon-btn { margin-inline-start: auto; }
+    .rail-item[aria-current="page"] .ico { background: var(--primary-c); color: var(--on-primary-c); }
+    .rail-item[aria-current="page"]:hover .ico { background: var(--primary-c); color: var(--on-primary-c); }
+    html[data-theme="dark"] .rail-item[aria-current="page"] .ico { background: var(--primary-c); color: var(--on-primary-c); }
+    .rail-fab, html[data-theme="dark"] .rail-fab { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+    html[data-theme="dark"] .tile-bal { background: var(--primary-c); color: var(--on-primary-c); }
+    html[data-theme="dark"] .tile-bal .value { color: var(--on-primary-c); }
+    .m-hero { background: var(--primary-c); color: var(--on-primary-c); }
+    .m-hero .kicker { color: var(--on-primary-c); }
+    html[data-theme="dark"] .m-hero { background: var(--primary-c); color: var(--on-primary-c); }
+    html[data-theme="dark"] .m-hero .kicker { color: var(--on-primary-c); }
+    html[data-theme="dark"] .m-hero .big { color: var(--on-primary-c); }
+    .switcher button[aria-pressed="true"], .theme-seg button[aria-pressed="true"] {
+      background: #DBE4FF; color: #192B68;
+    }
+    .reviewer :focus-visible { outline-color: #AAB9FF; }
+    .style-spec { scroll-padding-top: var(--space-5); }
+    .spec-wrap { max-width: 1240px; margin-inline: auto; }
+    .spec-intro { display: flex; justify-content: space-between; align-items: end; gap: var(--space-6); padding-block: var(--space-4) var(--space-6); }
+    .spec-intro h2 { font-size: clamp(34px,5vw,60px); line-height: .99; letter-spacing: -.052em; font-weight: 650; }
+    .spec-intro p { max-width: 62ch; color: var(--ink-mid); margin-top: var(--space-3); }
+    .spec-index { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+    .spec-index a { color: var(--primary); text-underline-offset: 3px; padding-block: 6px; font-weight: 600; white-space: nowrap; }
+    .spec-index a:focus-visible, .spec-table-wrap:focus-visible, .spec-detail summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .spec-band { display: grid; grid-template-columns: 1.25fr 1fr .85fr .85fr; gap: 2px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--visual-border); }
+    .spec-hero-color { min-height: 148px; padding: var(--space-4); display: flex; flex-direction: column; gap: 4px; background: #2549D4; color: #FFF; }
+    .spec-hero-color.dark-blue { background: #AAB9FF; color: #15235B; }
+    .spec-hero-color.paper { background: #F5F6F8; color: #161B26; }
+    .spec-hero-color.carbon { background: #111318; color: #F1F3F8; }
+    .spec-hero-color > span { font-size: 12px; }
+    .spec-hero-color strong { margin-block-start: auto; font-size: clamp(16px, 2vw, 23px); line-height: 1.2; letter-spacing: -.025em; }
+    .style-spec code { font: 12px/1.45 Consolas, ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .spec-section { padding-block: var(--space-8); border-bottom: 1px solid var(--visual-border); }
+    .spec-section h3 { font-size: 25px; line-height: 1.12; letter-spacing: -.028em; font-weight: 650; margin-bottom: var(--space-3); }
+    .spec-section > p { max-width: 76ch; margin-bottom: var(--space-4); color: var(--ink-mid); }
+    .spec-table-wrap { max-width: 100%; overflow: auto; border: 1px solid var(--visual-border); border-radius: var(--r-sm); }
+    .spec-table { width: 100%; border-collapse: collapse; min-width: 680px; background: var(--lowest); font-size: 13px; }
+    html[data-theme="dark"] .spec-table { background: var(--cont); }
+    .spec-table th, .spec-table td { padding: 10px 13px; text-align: start; }
+    .spec-table thead { background: var(--high); color: var(--ink); }
+    .spec-table tbody tr + tr { border-top: 1px solid var(--visual-border); }
+    .spec-table tbody th > span, .spec-table tbody th > code { display: block; }
+    .spec-table tbody th > code { margin-top: 2px; font-weight: 400; color: var(--ink-soft); }
+    .spec-table td:last-child { color: var(--ink-mid); }
+    .spec-hex { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .spec-tone { width: 18px; height: 18px; border-radius: 4px; background: var(--chip); border: 1px solid var(--outline-var); }
+    .spec-detail { margin-top: var(--space-4); }
+    .spec-detail summary { cursor: pointer; font-weight: 600; margin-bottom: var(--space-2); }
+    .spec-category { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+    .spec-category li { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .spec-category strong { min-width: 116px; font-size: 13px; }
+    .spec-contrast .spec-table { min-width: 415px; }
+    .spec-type { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; background: var(--visual-border); border: 1px solid var(--visual-border); border-radius: var(--r-sm); overflow: hidden; }
+    .spec-type > div { background: var(--lowest); padding: var(--space-4); min-width: 0; }
+    html[data-theme="dark"] .spec-type > div { background: var(--cont); }
+    .spec-type p { margin-top: var(--space-2); font-weight: 600; }
+    .spec-type code, .spec-note { color: var(--ink-soft); }
+    .spec-note { font-size: 12px; margin-top: 8px; }
+    .spec-stat { font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -.8px; }
+    .spec-mobile-figure { font-size: clamp(30px,10vw,40px); line-height: 1.12; font-weight: 650; letter-spacing: -.035em; }
+    .spec-tile-figure { font-size: clamp(22px,3vw,34px); line-height: 1.15; font-weight: 600; letter-spacing: -.035em; }
+    .spec-heading { font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.025em; }
+    .spec-card-title { font-size: 15px; font-weight: 650; letter-spacing: .1px; }
+    .spec-small { font-size: 12px; color: var(--ink-soft); }
+    .spec-scale { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-4); margin-bottom: var(--space-6); }
+    .spec-scale > div { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .spec-scale span { width: var(--measure); height: var(--measure); min-width: 4px; background: var(--primary); border-radius: 2px; }
+    .spec-measures { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-4) var(--space-6); }
+    .spec-measures dt { font-weight: 650; }
+    .spec-measures dd { margin: 3px 0 0; color: var(--ink-mid); }
+    .spec-examples { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-4); align-items: start; }
+    .spec-examples h4 { margin: 0 0 var(--space-3); font-size: 15px; font-weight: 650; }
+    .spec-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--space-3); }
+    .spec-controls .chip:focus { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .spec-action { min-height: 44px; padding: 0 12px; background: var(--primary); color: var(--on-primary); border: 0; border-radius: var(--r-sm); font-size: 13px; font-weight: 650; }
+    .spec-action:hover:not(:disabled) { filter: brightness(.94); }
+    .spec-action:disabled { background: var(--high); color: var(--ink-soft); cursor: default; }
+    .spec-field-label { display: block; font-size: 12px; font-weight: 600; margin: 6px 0 3px; }
+    .spec-field { min-height: 40px; width: 100%; background: var(--high); color: var(--ink); border: 1px solid var(--outline); border-radius: var(--r-xs); padding: 0 8px; }
+    .spec-field::placeholder { color: var(--ink-soft); opacity: 1; }
+    .spec-field[aria-invalid="true"] { border-color: var(--error); }
+    .spec-error { font-size: 12px; margin-top: 5px; color: var(--error); }
+    .spec-finance { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 7px 0; border-bottom: 1px solid var(--visual-border); }
+    @media (max-width: 1050px) {
+      .spec-examples { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .spec-intro { flex-direction: column; align-items: start; gap: var(--space-2); }
+    }
+    @media (max-width: 700px) {
+      html[data-screen="guide"] .rail { display: none; }
+      .spec-band { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .spec-hero-color { min-height: 102px; }
+      .spec-type, .spec-measures, .spec-examples { grid-template-columns: 1fr; }
+      .spec-section { padding-block: var(--space-6); }
+    }
+    @media (max-width: 480px) {
+      .switcher button { padding-inline: 5px; font-size: 11px; }
+      .style-spec .spec-stat, .style-spec .spec-mobile-figure { font-size: 30px; line-height: 1.18; }
+      .spec-index { gap: var(--space-2); }
+      #spec-color .spec-table-wrap:not(.spec-contrast) .spec-table { min-width: 0; }
+      #spec-color .spec-table-wrap:not(.spec-contrast) tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #spec-color .spec-table-wrap:not(.spec-contrast) :is(tbody th, tbody td:last-child) { grid-column: 1 / -1; }
+      #spec-color .spec-table-wrap:not(.spec-contrast) thead :is(th:first-child, th:last-child) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+      #spec-color .spec-table-wrap:not(.spec-contrast) tbody th { padding-bottom: 4px; }
+      #spec-color .spec-table-wrap:not(.spec-contrast) tbody td { padding-block: 4px; }
+      #spec-color .spec-table-wrap:not(.spec-contrast) tbody td:last-child { padding-bottom: 10px; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="reviewer" role="region" aria-label="Proposal switcher">
+    <div class="mark">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4"/><g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></g></svg>
+      Solara <small>C v2 · Cobalt</small>
+    </div>
+    <div class="switcher" role="group" aria-label="Screen">
+      <button type="button" data-screen="dashboard" aria-pressed="true">Dashboard</button>
+      <button type="button" data-screen="transactions" aria-pressed="false">Transactions</button>
+      <button type="button" data-screen="statistics" aria-pressed="false">Statistics</button>
+      <button type="button" data-screen="mobile" aria-pressed="false">Mobile</button>
+      <button type="button" data-screen="guide" aria-pressed="false" lang="es">Guía visual</button>
+    </div>
+    <div class="theme-seg" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="true">Light</button>
+      <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+
+  <div class="app">
+    <aside class="rail desktop-only" aria-label="Main">
+      <div class="brand">
+        <div class="sun" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/><g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></g></svg>
+        </div>
+        <span>Solara</span>
+      </div>
+      <button class="rail-fab" type="button" title="Add transaction" aria-label="Add transaction">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V6h2v5h5v2h-5v5h-2v-5H6v-2h5Z"/></svg>
+      </button>
+      <button class="rail-item" data-go="dashboard" type="button"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19v-7H3.7L12 4.3 20.3 12H18v7h-5v-5h-2v5H6Z"/></svg></span>Home</button>
+      <button class="rail-item" data-go="transactions" type="button"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h14v2H5V5Zm0 6h14v2H5v-2Zm0 6h10v2H5v-2Z"/></svg></span>Activity</button>
+      <button class="rail-item" data-go="statistics" type="button"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M5 19V9h3v10H5Zm6 0V5h3v14h-3Zm6 0v-7h3v7h-3Z"/></svg></span>Stats</button>
+      <button class="rail-item" type="button" title="Accounts (shown on Home)"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 10h16v8H4v-8Zm0-4h16v2H4V6Zm2 12h3v-2H6v2Z"/></svg></span>Accounts</button>
+      <div class="rail-spacer"></div>
+      <button class="rail-item" type="button"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 12.4 21 11l-1.7-2.6-2 .4a7.2 7.2 0 0 0-1.1-.6l-.4-2H12l-.4 2a7.2 7.2 0 0 0-1.1.6l-2-.4L6.8 11l1.5 1.4L8 13.3l-.3 1.1-1.5 1.4 1.7 2.6 2-.4c.35.24.73.44 1.1.6l.4 2h3.6l.4-2c.4-.16.78-.36 1.1-.6l2 .4 1.7-2.6-1.5-1.4-.3-1.1.3-.9ZM12 15.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4Z"/></svg></span>Settings</button>
+    </aside>
+
+    <div class="main desktop-only">
+      <header class="topbar">
+        <h1 id="pageTitle">Home</h1>
+        <button class="period-chip" type="button" aria-label="Selected period October 2026">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h2v2h6V2h2v2h3v16H4V4h3V2Zm11 8H6v8h12v-8Z"/></svg>
+          October 2026
+        </button>
+        <div class="search" role="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m20 19.3-5.2-5.2A6.5 6.5 0 1 0 13.6 16L18.8 21 20 19.3ZM6.5 10.5a4 4 0 1 1 8 0 4 4 0 0 1-8 0Z"/></svg>
+          <input id="searchInput" type="search" placeholder="Search transactions" aria-label="Search transactions" />
+        </div>
+        <button class="icon-btn" type="button" data-theme-toggle title="Toggle theme" aria-label="Toggle light and dark theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18a6 6 0 0 1 0-12v12Zm0 4a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/></svg>
+        </button>
+        <button class="avatar" type="button" title="Account" aria-label="Signed in as Ana">A</button>
+      </header>
+      <section id="page-dashboard" class="page" aria-label="Dashboard"></section>
+      <section id="page-transactions" class="page" aria-label="Transactions"></section>
+      <section id="page-statistics" class="page" aria-label="Statistics"></section>
+
+      <section id="page-guide" class="page style-spec" aria-label="Guía visual" lang="es">
+        <div class="spec-wrap">
+          <header class="spec-intro">
+            <div>
+              <h2>Azul cobalto</h2>
+              <p>Solara C v2. Un solo acento para las acciones, superficies grises para organizar la información y color financiero para leer los movimientos.</p>
+            </div>
+            <nav class="spec-index" aria-label="Secciones de la guía">
+              <a href="#spec-color">Color</a><a href="#spec-type">Tipografía</a><a href="#spec-layout">Medidas</a><a href="#spec-components">Componentes</a>
+            </nav>
+          </header>
+          <div class="spec-band" aria-label="Colores principales de la propuesta">
+            <div class="spec-hero-color"><span>Marca · claro</span><strong>Cobalto</strong><code>#2549D4</code></div>
+            <div class="spec-hero-color dark-blue"><span>Marca · oscuro</span><strong>Cobalto claro</strong><code>#AAB9FF</code></div>
+            <div class="spec-hero-color paper"><span>Lienzo · claro</span><strong>Gris papel</strong><code>#F5F6F8</code></div>
+            <div class="spec-hero-color carbon"><span>Lienzo · oscuro</span><strong>Grafito</strong><code>#111318</code></div>
+          </div>
+
+          <section class="spec-section" id="spec-color" aria-labelledby="spec-color-title">
+            <h3 id="spec-color-title">Color y contraste</h3>
+            <p>Usa cobalto en la acción principal, el foco y la selección. Las superficies tonales separan niveles. Los importes usan signo y etiqueta además del color. Las preferencias de color de la app tienen prioridad.</p>
+            <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Paleta desplazable">
+              <table class="spec-table"><thead><tr><th scope="col">Rol y token</th><th scope="col">Claro</th><th scope="col">Oscuro</th><th scope="col">Uso</th></tr></thead><tbody><tr><th scope="row"><span>Lienzo</span><code>--bg</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#F5F6F8" aria-hidden="true"></span><code>#F5F6F8</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#111318" aria-hidden="true"></span><code>#111318</code></span></td><td>Fondo general de la aplicación</td></tr>
+<tr><th scope="row"><span>Escenario</span><code>--surf-dim</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#E8EBF0" aria-hidden="true"></span><code>#E8EBF0</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#0C0E13" aria-hidden="true"></span><code>#0C0E13</code></span></td><td>Marco exterior de la vista móvil</td></tr>
+<tr><th scope="row"><span>Tarjeta clara / fondo profundo</span><code>--lowest</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#FFFFFF" aria-hidden="true"></span><code>#FFFFFF</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#0C0E13" aria-hidden="true"></span><code>#0C0E13</code></span></td><td>Contenedor claro y nivel más bajo en oscuro</td></tr>
+<tr><th scope="row"><span>Navegación</span><code>--low</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#ECEFF4" aria-hidden="true"></span><code>#ECEFF4</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#171A21" aria-hidden="true"></span><code>#171A21</code></span></td><td>Barra lateral</td></tr>
+<tr><th scope="row"><span>Superficie tonal</span><code>--cont</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#EFF1F5" aria-hidden="true"></span><code>#EFF1F5</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#1D2028" aria-hidden="true"></span><code>#1D2028</code></span></td><td>Tarjetas en oscuro y controles secundarios</td></tr>
+<tr><th scope="row"><span>Superficie elevada</span><code>--high</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#E8ECF3" aria-hidden="true"></span><code>#E8ECF3</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#272B36" aria-hidden="true"></span><code>#272B36</code></span></td><td>Búsqueda, selector de periodo y barra móvil</td></tr>
+<tr><th scope="row"><span>Superficie seleccionada</span><code>--highest</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#E0E5EF" aria-hidden="true"></span><code>#E0E5EF</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#303543" aria-hidden="true"></span><code>#303543</code></span></td><td>Chips seleccionados y superficies de mayor énfasis</td></tr>
+<tr><th scope="row"><span>Texto principal</span><code>--ink</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#161B26" aria-hidden="true"></span><code>#161B26</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#F1F3F8" aria-hidden="true"></span><code>#F1F3F8</code></span></td><td>Cifras y títulos</td></tr>
+<tr><th scope="row"><span>Texto secundario</span><code>--ink-mid</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#384253" aria-hidden="true"></span><code>#384253</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#C2C9D7" aria-hidden="true"></span><code>#C2C9D7</code></span></td><td>Texto descriptivo</td></tr>
+<tr><th scope="row"><span>Texto auxiliar</span><code>--ink-soft</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#505C70" aria-hidden="true"></span><code>#505C70</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#A8B1C3" aria-hidden="true"></span><code>#A8B1C3</code></span></td><td>Metadatos, ayudas y etiquetas</td></tr>
+<tr><th scope="row"><span>Contorno de control</span><code>--outline</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#68768C" aria-hidden="true"></span><code>#68768C</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#8390A6" aria-hidden="true"></span><code>#8390A6</code></span></td><td>Controles que necesitan un límite reconocible</td></tr>
+<tr><th scope="row"><span>Divisor</span><code>--outline-var</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#CCD3DF" aria-hidden="true"></span><code>#CCD3DF</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#414959" aria-hidden="true"></span><code>#414959</code></span></td><td>Separación decorativa entre superficies</td></tr>
+<tr><th scope="row"><span>Cobalto</span><code>--primary</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#2549D4" aria-hidden="true"></span><code>#2549D4</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#AAB9FF" aria-hidden="true"></span><code>#AAB9FF</code></span></td><td>Acción principal, foco y enlaces</td></tr>
+<tr><th scope="row"><span>Sobre cobalto</span><code>--on-primary</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#FFFFFF" aria-hidden="true"></span><code>#FFFFFF</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#15235B" aria-hidden="true"></span><code>#15235B</code></span></td><td>Contenido de la acción principal</td></tr>
+<tr><th scope="row"><span>Contenedor de marca</span><code>--primary-c</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#E1E8FF" aria-hidden="true"></span><code>#E1E8FF</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#202D59" aria-hidden="true"></span><code>#202D59</code></span></td><td>Selección y balance</td></tr>
+<tr><th scope="row"><span>Sobre contenedor de marca</span><code>--on-primary-c</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#1D36A1" aria-hidden="true"></span><code>#1D36A1</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#DCE3FF" aria-hidden="true"></span><code>#DCE3FF</code></span></td><td>Texto y cifras del balance</td></tr>
+<tr><th scope="row"><span>Navegación seleccionada</span><code>--secondary-c</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#E5EAFA" aria-hidden="true"></span><code>#E5EAFA</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#2C354D" aria-hidden="true"></span><code>#2C354D</code></span></td><td>Fondo del destino activo</td></tr>
+<tr><th scope="row"><span>Sobre navegación seleccionada</span><code>--on-secondary-c</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#283958" aria-hidden="true"></span><code>#283958</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#DEE7FB" aria-hidden="true"></span><code>#DEE7FB</code></span></td><td>Texto e iconos del destino activo</td></tr>
+<tr><th scope="row"><span>Ingreso</span><code>--income</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#116044" aria-hidden="true"></span><code>#116044</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#84D8AD" aria-hidden="true"></span><code>#84D8AD</code></span></td><td>Importe con signo positivo y etiqueta</td></tr>
+<tr><th scope="row"><span>Contenedor de ingreso</span><code>--income-c</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#E0F2E9" aria-hidden="true"></span><code>#E0F2E9</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#203B31" aria-hidden="true"></span><code>#203B31</code></span></td><td>Fondo de indicador de ingreso</td></tr>
+<tr><th scope="row"><span>Sobre ingreso</span><code>--on-income-c</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#134C38" aria-hidden="true"></span><code>#134C38</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#BCEBD3" aria-hidden="true"></span><code>#BCEBD3</code></span></td><td>Texto en el indicador de ingreso</td></tr>
+<tr><th scope="row"><span>Gasto</span><code>--expense</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#A52F43" aria-hidden="true"></span><code>#A52F43</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#FFABB9" aria-hidden="true"></span><code>#FFABB9</code></span></td><td>Importe con signo negativo y etiqueta</td></tr>
+<tr><th scope="row"><span>Contenedor de gasto</span><code>--expense-c</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#FBE5EA" aria-hidden="true"></span><code>#FBE5EA</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#48242D" aria-hidden="true"></span><code>#48242D</code></span></td><td>Fondo de indicador de gasto</td></tr>
+<tr><th scope="row"><span>Sobre gasto</span><code>--on-expense-c</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#7D2533" aria-hidden="true"></span><code>#7D2533</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#FFD7DF" aria-hidden="true"></span><code>#FFD7DF</code></span></td><td>Texto en el indicador de gasto</td></tr>
+<tr><th scope="row"><span>Error</span><code>--error</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#A53042" aria-hidden="true"></span><code>#A53042</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#FFACB8" aria-hidden="true"></span><code>#FFACB8</code></span></td><td>Mensajes de validación con texto e icono</td></tr>
+<tr><th scope="row"><span>Sobre error sólido</span><code>--on-error</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#FFFFFF" aria-hidden="true"></span><code>#FFFFFF</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#521423" aria-hidden="true"></span><code>#521423</code></span></td><td>Texto sobre un fondo de error sólido</td></tr>
+<tr><th scope="row"><span>Contenedor de error</span><code>--error-c</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#FBE5EA" aria-hidden="true"></span><code>#FBE5EA</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#48242D" aria-hidden="true"></span><code>#48242D</code></span></td><td>Fondo de mensaje de error</td></tr>
+<tr><th scope="row"><span>Sobre error tonal</span><code>--on-error-c</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#7D2533" aria-hidden="true"></span><code>#7D2533</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#FFD7DF" aria-hidden="true"></span><code>#FFD7DF</code></span></td><td>Texto del mensaje de error</td></tr>
+<tr><th scope="row"><span>Aviso</span><code>--warn</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#7D481B" aria-hidden="true"></span><code>#7D481B</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#FFBE89" aria-hidden="true"></span><code>#FFBE89</code></span></td><td>Advertencias puntuales, fuera de la marca</td></tr>
+<tr><th scope="row"><span>Contenedor de aviso</span><code>--warn-c</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#F8E9DA" aria-hidden="true"></span><code>#F8E9DA</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#432E24" aria-hidden="true"></span><code>#432E24</code></span></td><td>Fondo de advertencia</td></tr>
+<tr><th scope="row"><span>Sobre aviso</span><code>--on-warn-c</code></th><td><span class="spec-hex"><span class="spec-tone" style="--chip:#653415" aria-hidden="true"></span><code>#653415</code></span></td><td><span class="spec-hex"><span class="spec-tone" style="--chip:#FFDBC0" aria-hidden="true"></span><code>#FFDBC0</code></span></td><td>Texto en una advertencia</td></tr></tbody></table>
+            </div>
+            <details class="spec-detail"><summary>Paleta de categorías de la maqueta</summary><ul class="spec-category">
+              <li><strong>Alimentación</strong><span class="spec-hex"><span class="spec-tone" style="--chip:#2B648B" aria-hidden="true"></span><code>#2B648B</code></span><span class="spec-hex"><span class="spec-tone" style="--chip:#8CBCE1" aria-hidden="true"></span><code>#8CBCE1</code></span></li>
+<li><strong>Ropa</strong><span class="spec-hex"><span class="spec-tone" style="--chip:#65549C" aria-hidden="true"></span><code>#65549C</code></span><span class="spec-hex"><span class="spec-tone" style="--chip:#C1AFE9" aria-hidden="true"></span><code>#C1AFE9</code></span></li>
+<li><strong>Servicios</strong><span class="spec-hex"><span class="spec-tone" style="--chip:#386E69" aria-hidden="true"></span><code>#386E69</code></span><span class="spec-hex"><span class="spec-tone" style="--chip:#88C9BE" aria-hidden="true"></span><code>#88C9BE</code></span></li>
+<li><strong>Transporte</strong><span class="spec-hex"><span class="spec-tone" style="--chip:#795B76" aria-hidden="true"></span><code>#795B76</code></span><span class="spec-hex"><span class="spec-tone" style="--chip:#D2AED1" aria-hidden="true"></span><code>#D2AED1</code></span></li>
+<li><strong>Entretenimiento</strong><span class="spec-hex"><span class="spec-tone" style="--chip:#3D62B0" aria-hidden="true"></span><code>#3D62B0</code></span><span class="spec-hex"><span class="spec-tone" style="--chip:#A7BBFF" aria-hidden="true"></span><code>#A7BBFF</code></span></li>
+            </ul></details>
+            <details class="spec-detail" open><summary>Contraste de pares clave · WCAG AA</summary>
+              <div class="spec-table-wrap spec-contrast" tabindex="0" role="region" aria-label="Pares de contraste desplazables">
+                <table class="spec-table"><thead><tr><th scope="col">Par medido</th><th scope="col">Claro</th><th scope="col">Oscuro</th><th scope="col">Mínimo</th></tr></thead>
+                <tbody><tr><th scope="row">Texto principal / lienzo</th><td>15.93:1</td><td>16.74:1</td><td>4.5:1</td></tr><tr><th scope="row">Texto auxiliar / superficie elevada</th><td>5.71:1</td><td>6.56:1</td><td>4.5:1</td></tr><tr><th scope="row">Texto auxiliar / tarjeta</th><td>6.76:1</td><td>7.55:1</td><td>4.5:1</td></tr><tr><th scope="row">Acción sólida / texto</th><td>7.04:1</td><td>7.79:1</td><td>4.5:1</td></tr><tr><th scope="row">Texto / contenedor de marca</th><td>8.21:1</td><td>10.42:1</td><td>4.5:1</td></tr><tr><th scope="row">Ingreso / tarjeta</th><td>7.55:1</td><td>9.62:1</td><td>4.5:1</td></tr><tr><th scope="row">Gasto / tarjeta</th><td>6.80:1</td><td>9.13:1</td><td>4.5:1</td></tr><tr><th scope="row">Foco / superficie elevada</th><td>5.94:1</td><td>7.47:1</td><td>3.0:1</td></tr><tr><th scope="row">Contorno de campo / superficie elevada</th><td>3.89:1</td><td>4.38:1</td><td>3.0:1</td></tr></tbody></table>
+              </div>
+              <p class="spec-note">Los divisores suaves son decorativos. Usa el contorno de control para campos y el anillo de cobalto para indicar foco.</p>
+            </details>
+          </section>
+
+          <section class="spec-section" id="spec-type" aria-labelledby="spec-type-title">
+            <h3 id="spec-type-title">Tipografía</h3>
+            <p>Roboto si está disponible y fuente de sistema como respaldo. El archivo funciona sin descargar fuentes. Los importes usan cifras tabulares para que las columnas se alineen.</p>
+            <div class="spec-type">
+              <div><div class="spec-stat num">S/ 16,455.00</div><p>Total de estadísticas</p><code>40 / 48 px · 600 · −0.8 px</code></div>
+              <div><div class="spec-mobile-figure num">−S/ 1,045.00</div><p>Total móvil</p><code>30–40 px · altura 1.12 · 650 · −0.035 em</code></div>
+              <div><div class="spec-tile-figure num">+S/ 4,500.00</div><p>Cifra de tarjeta</p><code>22–34 px · altura 1.15 · 600 · −0.035 em<br>17–25 px en pantallas estrechas</code></div>
+              <div><div class="spec-heading">Movimientos</div><p>Título de pantalla</p><code>22 / 28 px · 600 · −0.025 em<br>20 / 28 px hasta 480 px</code></div>
+              <div><div class="spec-card-title">Actividad reciente</div><p>Título de tarjeta</p><code>15 / 20 px · 650 · 0.1 px</code></div>
+              <div><div class="spec-body">Pago de electricidad</div><p>Texto base</p><code>14 / 20 px · 400 · 0.15 px</code></div>
+              <div><div class="spec-small">Servicios · Cuenta corriente</div><p>Metadatos</p><code>12 / 20 px · 400</code></div>
+              <div><div class="kicker">Ingresos</div><p>Etiqueta breve</p><code>11 / 20 px · 600 · 0.6 px</code></div>
+            </div>
+          </section>
+
+          <section class="spec-section" id="spec-layout" aria-labelledby="spec-layout-title">
+            <h3 id="spec-layout-title">Medidas y elevación</h3>
+            <div class="spec-scale" aria-label="Escala de espaciado en píxeles"><div><span style="--measure:4px"></span><code>4 px</code></div><div><span style="--measure:8px"></span><code>8 px</code></div><div><span style="--measure:12px"></span><code>12 px</code></div><div><span style="--measure:16px"></span><code>16 px</code></div><div><span style="--measure:20px"></span><code>20 px</code></div><div><span style="--measure:24px"></span><code>24 px</code></div><div><span style="--measure:32px"></span><code>32 px</code></div><div><span style="--measure:40px"></span><code>40 px</code></div></div>
+            <dl class="spec-measures">
+              <div><dt>Escritorio</dt><dd>Navegación lateral de 88 px y cabecera de 64 px. Margen interior de 24 px. Cuatro tarjetas, con separación de 16 px y altura mínima de 120 px.</dd></div>
+              <div><dt>Pantallas estrechas</dt><dd>Hasta 1180 px, dos columnas de cifras y secciones apiladas. Hasta 700 px, barra lateral de 64 px, margen de 12 px y tarjetas con separación de 8 px.</dd></div>
+              <div><dt>Móvil</dt><dd>Margen de 16 px, separaciones de 8–10 px y barra inferior de 64 px. Los destinos tienen un área táctil de al menos 44 px. Acción flotante de 52 × 52 px.</dd></div>
+              <div><dt>Radios</dt><dd>8 px en filtros, 12 px en iconos de cuenta, 16 px en la acción flotante, 20 px en tarjetas, 24 px en el resumen móvil, 28 px en búsqueda y 32 px en la barra móvil.</dd></div>
+              <div><dt>Bordes y sombra</dt><dd>Divisores de 1 px. Sombra clara de <code>0 1px 2px #161B260D, 0 8px 24px #161B260A</code>. En oscuro las tarjetas se separan por tono y borde.</dd></div>
+              <div><dt>Foco y movimiento</dt><dd>Anillo de 2 px con 3 px de separación. Los cambios de tema y selección son instantáneos.</dd></div>
+            </dl>
+          </section>
+
+          <section class="spec-section" id="spec-components" aria-labelledby="spec-components-title">
+            <h3 id="spec-components-title">Componentes y estados</h3>
+            <div class="spec-examples">
+              <article class="card card-pad">
+                <h4>Acciones y filtros</h4>
+                <div class="spec-controls">
+                  <button class="spec-action" type="button">Añadir movimiento</button>
+                  <button class="spec-action" type="button" disabled>Desactivado</button>
+                </div>
+                <div class="chips spec-controls" role="group" aria-label="Ejemplo de filtros">
+                  <button class="chip" data-guide-filter type="button" aria-pressed="true">Todos</button>
+                  <button class="chip" data-guide-filter type="button" aria-pressed="false">Ingresos</button>
+                  <button class="chip" data-guide-filter type="button" aria-pressed="false">Gastos</button>
+                </div>
+                <p class="spec-note">Acción de 44 px de alto, radio de 12 px. Los filtros cambian de superficie al seleccionar y muestran foco con el teclado.</p>
+              </article>
+              <article class="card card-pad">
+                <h4>Búsqueda y validación</h4>
+                <label class="spec-field-label" for="spec-search">Movimientos</label>
+                <input class="spec-field" id="spec-search" type="search" placeholder="Buscar por nombre">
+                <label class="spec-field-label" for="spec-amount">Importe</label>
+                <input class="spec-field" id="spec-amount" type="text" aria-invalid="true" aria-describedby="spec-error">
+                <p id="spec-error" class="spec-error"><span aria-hidden="true">!</span> Ingresa un importe válido.</p>
+              </article>
+              <article class="card card-pad">
+                <h4>Montos y estados</h4>
+                <div class="spec-finance"><span>Ingreso</span><strong class="amount-in num">+S/ 4,500.00</strong></div>
+                <div class="spec-finance"><span>Gasto</span><strong class="amount-out num">−S/ 59.90</strong></div>
+                <div class="spec-finance"><span>Transferencia</span><strong class="amount-brand num">S/ 800.00</strong></div>
+                <p class="spec-note">Usa 20 px para iconos de contenido y 16 px en controles compactos. La etiqueta acompaña el importe.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <div class="mobile-stage" aria-label="Mobile dashboard sample">
+      <div class="phone" id="phone"></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    const DATA = {
+      app: "Solara",
+      currency: "PEN",
+      currencySymbol: "S/",
+      period: "October 2026",
+      asOf: "2026-10-25",
+      accounts: [
+        { name: "Cash", type: "Cash", balance: 185.60 },
+        { name: "BCP Checking", type: "Payroll checking", balance: 3469.40 },
+        { name: "Savings", type: "Savings", balance: 12800.00 }
+      ],
+      netWorth: 16455.00,
+      transactions: [
+        { date: "2026-10-01", description: "Salary", category: "Income – Salary", account: "BCP Checking", type: "income", amount: 4500.00 },
+        { date: "2026-10-02", description: "Transfer to savings", category: "Transfer", account: "BCP Checking → Savings", type: "transfer", amount: 800.00 },
+        { date: "2026-10-03", description: "Supermarket (Plaza Vea)", category: "Food", account: "BCP Checking", type: "expense", amount: 320.50 },
+        { date: "2026-10-05", description: "Electricity bill", category: "Utilities", account: "BCP Checking", type: "expense", amount: 98.40 },
+        { date: "2026-10-06", description: "Lunch", category: "Food", account: "Cash", type: "expense", amount: 28.00 },
+        { date: "2026-10-08", description: "Metro card top-up", category: "Transport", account: "Cash", type: "expense", amount: 50.00 },
+        { date: "2026-10-10", description: "Internet", category: "Utilities", account: "BCP Checking", type: "expense", amount: 109.00 },
+        { date: "2026-10-12", description: "Spotify", category: "Entertainment", account: "BCP Checking", type: "expense", amount: 21.90 },
+        { date: "2026-10-14", description: "Coffee", category: "Food", account: "Cash", type: "expense", amount: 12.50 },
+        { date: "2026-10-17", description: "Cinema", category: "Entertainment", account: "BCP Checking", type: "expense", amount: 36.00 },
+        { date: "2026-10-20", description: "Sneakers", category: "Clothing", account: "BCP Checking", type: "expense", amount: 289.90 },
+        { date: "2026-10-23", description: "Uber", category: "Transport", account: "BCP Checking", type: "expense", amount: 18.90 },
+        { date: "2026-10-25", description: "Mobile plan", category: "Utilities", account: "BCP Checking", type: "expense", amount: 59.90 }
+      ],
+      summary: {
+        income: 4500.00,
+        expenses: 1045.00,
+        balance: 3455.00,
+        transferredToSavings: 800.00,
+        monthlyBudget: 1800.00,
+        budgetUsedPct: 58
+      },
+      spendingByCategory: [
+        { category: "Food", amount: 361.00 },
+        { category: "Clothing", amount: 289.90 },
+        { category: "Utilities", amount: 267.30 },
+        { category: "Transport", amount: 68.90 },
+        { category: "Entertainment", amount: 57.90 }
+      ],
+      monthlySpendingTrend: [
+        { month: "May", amount: 1320 },
+        { month: "Jun", amount: 1180 },
+        { month: "Jul", amount: 1540 },
+        { month: "Aug", amount: 1260 },
+        { month: "Sep", amount: 1410 },
+        { month: "Oct", amount: 1045 }
+      ]
+    };
+
+    const CAT_ORDER = ["Food", "Clothing", "Utilities", "Transport", "Entertainment"];
+    const CAT_BUDGET = { Food: 500, Clothing: 250, Utilities: 300, Transport: 150, Entertainment: 100 };
+    const WEEK_LABELS = ["1–4 Oct", "5–11 Oct", "12–18 Oct", "19–25 Oct"];
+    const TITLES = { dashboard: "Home", transactions: "Transactions", statistics: "Statistics", mobile: "Mobile", guide: "Guía visual" };
+
+    const ICO = {
+      food: '<path d="M8 2v8.5c0 1.5-1 2.5-2.2 2.5H5V22H3V2h5Zm10.5 0c.8 3 1 6 .2 9H16v11h-2V2h4.5Z"/>',
+      clothing: '<path d="M12 4 8 6 4 4l2 6h2v10h8V10h2l2-6-4 2-4-2Z"/>',
+      utilities: '<path d="M9 21h6v-1.5H9V21Zm3-19a6 6 0 0 1 3.2 11V16H9.8v-3A6 6 0 0 1 12 2Z"/>',
+      expense: '<path d="M11 5v10.2l-3.6-3.6L6 13l6 6 6-6-1.4-1.4L13 15.2V5h-2Z"/>',
+      transport: '<path d="M6 15V7.5C6 5 9 4 12 4s6 1 6 3.5V15l2 2v1h-3.5L16 21h-2l.5-3h-5l.5 3H8l-.5-3H4v-1l2-2Zm2-2h8V8H8v5Z"/>',
+      entertainment: '<path d="M18 4v1.5L12.5 8 18 10.5V12L8 8.2V18H6V4h2l10 4.5V4h2Z"/>',
+      income: '<path d="M11 19V8.8l-3.6 3.6L6 11l6-6 6 6-1.4 1.4L13 8.8V19h-2Z"/>',
+      transfer: '<path d="M7 8h11l-3-3 1.4-1.4L22.8 8l-6.4 6.4L15 13l3-3H7V8Zm10 8H6l3 3-1.4 1.4L1.2 16l6.4-6.4L9 11l-3 3h11v2Z"/>',
+      cash: '<path d="M3 6h18v12H3V6Zm9 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>',
+      bank: '<path d="M4 10h16v8H4v-8ZM12 4l10 5H2l10-5Zm-6 12h3v-2H6v2Z"/>',
+      savings: '<path d="M12 4c4 0 7 2.8 7 6.5 0 2.2-1.3 4.1-3.2 5.2L16 20H8l.2-4.3C6.3 14.6 5 12.7 5 10.5 5 6.8 8 4 12 4Zm-2 14h4v-1.2c-.6.1-1.3.2-2 .2s-1.4-.1-2-.2V18Z"/>',
+      check: '<path d="M9.5 16.2 5.3 12l1.4-1.4 2.8 2.8 7.8-7.8 1.4 1.4-9.2 9.2Z"/>',
+      warn: '<path d="M1 21 12 2l11 19H1Zm11-3h2v-2h-2v2Zm0-4h2v-4h-2v4Z"/>'
+    };
+
+    function catKey(name) {
+      const n = (name || "").toLowerCase();
+      if (n.includes("food")) return "food";
+      if (n.includes("cloth")) return "clothing";
+      if (n.includes("util")) return "utilities";
+      if (n.includes("transp")) return "transport";
+      if (n.includes("enter")) return "entertainment";
+      if (n.includes("income") || n.includes("salary")) return "income";
+      if (n.includes("transfer")) return "transfer";
+      return "food";
+    }
+    function catColor(name) {
+      const map = {
+        food: "var(--cat-food)", clothing: "var(--cat-clothing)", utilities: "var(--cat-utilities)",
+        transport: "var(--cat-transport)", entertainment: "var(--cat-entertainment)",
+        income: "var(--income)", transfer: "var(--primary)"
+      };
+      return map[catKey(name)] || "var(--primary)";
+    }
+    function svgIco(name, size) {
+      size = size || 20;
+      return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (ICO[name] || ICO.food) + "</svg>";
+    }
+    function money(n) {
+      const abs = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return DATA.currencySymbol + "\u00a0" + abs;
+    }
+    function signed(n, type) {
+      if (type === "income") return { text: "+" + money(n), cls: "amount-in", lab: "Income" };
+      if (type === "expense") return { text: "−" + money(n), cls: "amount-out", lab: "Expense" };
+      return { text: money(n), cls: "amount-brand", lab: "Transfer" };
+    }
+    function fmtDate(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    }
+    function weekIndex(iso) {
+      const day = Number(iso.slice(8));
+      if (day <= 4) return 0;
+      if (day <= 11) return 1;
+      if (day <= 18) return 2;
+      return 3;
+    }
+    function budgetState(used, cap) {
+      const pct = cap ? (used / cap) * 100 : 0;
+      if (pct > 100) return { key: "over", label: "Exceeded", pct: Math.round(pct) };
+      if (pct >= 80) return { key: "near", label: "Near limit", pct: Math.round(pct) };
+      return { key: "ok", label: "On track", pct: Math.round(pct) };
+    }
+
+    const expenses = DATA.transactions.filter(t => t.type === "expense");
+    const weeks = WEEK_LABELS.map((label, i) => {
+      const stacks = {};
+      CAT_ORDER.forEach(c => { stacks[c] = 0; });
+      expenses.forEach(t => {
+        if (weekIndex(t.date) === i) stacks[t.category] += t.amount;
+      });
+      const total = CAT_ORDER.reduce((s, c) => s + stacks[c], 0);
+      return { label, stacks, total };
+    });
+
+    const todayExp = expenses.filter(t => t.date === DATA.asOf).reduce((s, t) => s + t.amount, 0);
+    const weekExp = expenses.filter(t => weekIndex(t.date) === 3).reduce((s, t) => s + t.amount, 0);
+    const remaining = DATA.summary.monthlyBudget - DATA.summary.expenses;
+    const DAYS_IN_MONTH = 31;
+    const asOfDay = Number(DATA.asOf.slice(8));
+    const dailySpend = Array(DAYS_IN_MONTH + 1).fill(0);
+    expenses.forEach(t => { dailySpend[Number(t.date.slice(8))] += t.amount; });
+    const cumSpend = [];
+    let runSpend = 0;
+    for (let d = 1; d <= DAYS_IN_MONTH; d++) {
+      runSpend += dailySpend[d];
+      cumSpend.push({
+        day: d,
+        spend: runSpend,
+        pace: DATA.summary.monthlyBudget * d / DAYS_IN_MONTH
+      });
+    }
+    const spendAtAsOf = cumSpend[asOfDay - 1].spend;
+    const paceAtAsOf = cumSpend[asOfDay - 1].pace;
+    const paceVariance = paceAtAsOf - spendAtAsOf;
+    const largestTx = expenses.reduce((a, b) => a.amount >= b.amount ? a : b);
+    function merchantName(t) {
+      const m = t.description.match(/\(([^)]+)\)/);
+      return m ? m[1] : t.description;
+    }
+    function paceSentence() {
+      const dir = paceVariance >= 0 ? "under" : "over";
+      return "Spending is " + money(Math.abs(paceVariance)) + " " + dir +
+        " a linear " + money(DATA.summary.monthlyBudget) + " pace through " + asOfDay +
+        " Oct. Largest day: " + merchantName(largestTx) + " −" + money(largestTx.amount) + ".";
+    }
+
+    let txFilter = "all";
+    let txQuery = "";
+    let statsFilter = "All";
+
+    function stackedSVG(width, height, filter) {
+      const padL = 40, padR = 8, padT = 24, padB = 32;
+      const innerW = width - padL - padR, innerH = height - padT - padB;
+      const cats = filter && filter !== "All" ? [filter] : CAT_ORDER;
+      const max = Math.max(500, ...weeks.map(w => cats.reduce((s, c) => s + w.stacks[c], 0)));
+      const n = weeks.length;
+      const gap = 28;
+      const barW = Math.min(64, (innerW - gap * (n - 1)) / n);
+      const startX = padL + (innerW - (n * barW + (n - 1) * gap)) / 2;
+      const ticks = [0, 150, 300, 450];
+      let grid = "";
+      ticks.forEach(t => {
+        const y = padT + innerH - (t / max) * innerH;
+        grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (width - padR) + '" y2="' + y + '" stroke="var(--outline-var)" stroke-width="1"/>';
+        grid += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="var(--ink-soft)">' + t + "</text>";
+      });
+      let bars = "";
+      weeks.forEach((w, i) => {
+        const x = startX + i * (barW + gap);
+        let y = padT + innerH;
+        cats.forEach(c => {
+          const val = w.stacks[c];
+          if (!val) return;
+          const h = (val / max) * innerH;
+          y -= h;
+          bars += '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="3" fill="' + catColor(c) + '"><title>' + c + " · " + WEEK_LABELS[i] + " · −" + money(val) + "</title></rect>";
+        });
+        const tot = cats.reduce((s, c) => s + w.stacks[c], 0);
+        bars += '<text x="' + (x + barW / 2) + '" y="' + (y - 6) + '" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">' + (tot ? Math.round(tot) : "") + "</text>";
+        bars += '<text x="' + (x + barW / 2) + '" y="' + (height - 10) + '" text-anchor="middle" font-size="11" fill="var(--ink-mid)">' + w.label + "</text>";
+      });
+      return '<svg viewBox="0 0 ' + width + " " + height + '" width="100%" height="' + height + '" role="img" aria-label="Weekly spending stacked by category">' + grid + bars + "</svg>";
+    }
+
+    function paceSVG(width, height, gid, compact) {
+      gid = gid || "paceFill";
+      const padL = compact ? 28 : 40, padR = compact ? 8 : 52, padT = compact ? 14 : 18, padB = 26;
+      const innerW = width - padL - padR, innerH = height - padT - padB;
+      const maxY = DATA.summary.monthlyBudget;
+      const xOf = function (day) { return padL + ((day - 1) / (DAYS_IN_MONTH - 1)) * innerW; };
+      const yOf = function (v) { return padT + innerH - (v / maxY) * innerH; };
+      const ticksY = compact ? [0, 900, 1800] : [0, 450, 900, 1350, 1800];
+      const ticksX = compact ? [1, 10, 20, 31] : [1, 5, 10, 15, 20, 25, 31];
+      let g = "";
+      ticksY.forEach(t => {
+        const y = yOf(t);
+        g += '<line x1="' + padL + '" y1="' + y + '" x2="' + (width - padR) + '" y2="' + y + '" stroke="var(--outline-var)" stroke-width="1"/>';
+        g += '<text x="' + (padL - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="var(--ink-soft)">' + t + "</text>";
+      });
+      ticksX.forEach(d => {
+        g += '<text x="' + xOf(d) + '" y="' + (height - 8) + '" text-anchor="middle" font-size="11" fill="var(--ink-mid)">' + d + "</text>";
+      });
+      const pacePts = cumSpend.map(p => xOf(p.day) + "," + yOf(p.pace)).join(" ");
+      const spendPts = cumSpend.map(p => xOf(p.day) + "," + yOf(p.spend)).join(" ");
+      const areaPts = xOf(1) + "," + yOf(0) + " " + spendPts + " " + xOf(DAYS_IN_MONTH) + "," + yOf(0);
+      const last = cumSpend[cumSpend.length - 1];
+      g += '<polygon points="' + areaPts + '" fill="url(#' + gid + ')"/>';
+      g += '<polyline points="' + pacePts + '" fill="none" stroke="var(--ink-soft)" stroke-width="1.75" stroke-dasharray="5 4" stroke-linecap="round"/>';
+      g += '<polyline points="' + spendPts + '" fill="none" stroke="var(--primary)" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>';
+      g += '<circle cx="' + xOf(last.day) + '" cy="' + yOf(last.spend) + '" r="3.5" fill="var(--primary)"/>';
+      g += '<text x="' + (xOf(last.day) - 6) + '" y="' + (yOf(last.spend) - 8) + '" text-anchor="end" font-size="11" font-weight="600" fill="var(--ink)">' + money(last.spend) + "</text>";
+      const defs = '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--primary)" stop-opacity="0.28"/><stop offset="100%" stop-color="var(--primary)" stop-opacity="0.02"/></linearGradient></defs>';
+      return '<svg viewBox="0 0 ' + width + " " + height + '" width="100%" height="' + height + '" role="img" aria-label="Cumulative spend versus linear budget pace">' + defs + g + "</svg>";
+    }
+
+    function monthTrendSVG(width, height) {
+      const padL = 28, padR = 8, padT = 16, padB = 24;
+      const innerW = width - padL - padR, innerH = height - padT - padB;
+      const data = DATA.monthlySpendingTrend;
+      const max = 1600;
+      const n = data.length;
+      const barW = innerW / n * 0.5;
+      const step = innerW / n;
+      let g = '<line x1="' + padL + '" y1="' + (padT + innerH) + '" x2="' + (width - padR) + '" y2="' + (padT + innerH) + '" stroke="var(--outline-var)"/>';
+      data.forEach((d, i) => {
+        const h = (d.amount / max) * innerH;
+        const x = padL + i * step + (step - barW) / 2;
+        const y = padT + innerH - h;
+        const current = d.month === "Oct";
+        g += '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="6" fill="' + (current ? "var(--primary)" : "var(--secondary-c)") + '"><title>' + d.month + " · −" + money(d.amount) + "</title></rect>";
+        g += '<text x="' + (x + barW / 2) + '" y="' + (height - 6) + '" text-anchor="middle" font-size="11" fill="var(--ink-mid)">' + d.month + "</text>";
+      });
+      return '<svg viewBox="0 0 ' + width + " " + height + '" width="100%" height="' + height + '" role="img" aria-label="Monthly spending May to October">' + g + "</svg>";
+    }
+
+    function legendHTML(filter) {
+      const cats = filter && filter !== "All" ? [filter] : CAT_ORDER;
+      return '<div class="legend">' + cats.map(c => {
+        const amt = DATA.spendingByCategory.find(x => x.category === c).amount;
+        return '<span class="legend-item"><span class="swatch" style="background:' + catColor(c) + '"></span>' + c + " · −" + money(amt) + "</span>";
+      }).join("") + "</div>";
+    }
+
+    function budgetRowsHTML() {
+      return DATA.spendingByCategory.map(row => {
+        const cap = CAT_BUDGET[row.category];
+        const st = budgetState(row.amount, cap);
+        const width = Math.min(100, st.pct);
+        const extra = st.key === "over" ? "over by " + money(row.amount - cap) : money(Math.max(0, cap - row.amount)) + " left";
+        return '<div class="budget-row">' +
+          '<div class="budget-meta"><span><strong>' + row.category + '</strong> <span class="badge ' + st.key + '">' + st.label + "</span></span>" +
+          '<span class="right">−' + money(row.amount) + " of " + money(cap) + " · " + st.pct + "% · " + extra + "</span></div>" +
+          '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.min(st.pct, 100) + '" aria-label="' + row.category + " budget " + st.label + '">' +
+          '<div class="bar ' + st.key + '" style="width:' + width + '%"></div></div></div>';
+      }).join("");
+    }
+
+    function txRow(t) {
+      const s = signed(t.amount, t.type);
+      const ico = catKey(t.category);
+      const bg = t.type === "income" ? "var(--income-c)" : t.type === "transfer" ? "var(--primary-c)" : "color-mix(in srgb, " + catColor(t.category) + " 22%, var(--lowest))";
+      const fg = t.type === "income" ? "var(--on-income-c)" : t.type === "transfer" ? "var(--on-primary-c)" : catColor(t.category);
+      return '<div class="tx">' +
+        '<div class="tx-ico" style="background:' + bg + ';color:' + fg + '">' + svgIco(ico, 20) + "</div>" +
+        '<div><div class="desc">' + t.description + '</div><div class="meta">' + t.category + " · " + t.account + "</div></div>" +
+        '<div class="amt ' + s.cls + '">' + s.text + "</div>" +
+        '<div class="sign-lab">' + s.lab + "</div></div>";
+    }
+
+    function renderDashboard() {
+
+      return (
+        '<div class="dash-head">' +
+          "<div><h2 class=\"kicker\">October snapshot</h2>" +
+          "<p>Income, expenses and accounts for the selected month.</p></div>" +
+        "</div>" +
+        '<div class="tiles">' +
+          '<article class="tile tile-in"><div class="kicker">' + svgIco("income", 16) + " Income</div>" +
+          '<div class="value num">+' + money(DATA.summary.income) + '</div><div class="hint">Salary · 1 Oct · BCP Checking</div></article>' +
+          '<article class="tile tile-out"><div class="kicker">' + svgIco("expense", 16) + " Expenses</div>" +
+          '<div class="value num">−' + money(DATA.summary.expenses) + '</div><div class="hint">11 purchases · cash + card</div></article>' +
+          '<article class="tile tile-bal"><div class="kicker">Balance this month</div>' +
+          '<div class="value num">' + money(DATA.summary.balance) + '</div><div class="hint">Income − expenses (excl. transfer)</div></article>' +
+          '<article class="tile tile-net"><div class="kicker">Net worth</div>' +
+          '<div class="value num">' + money(DATA.netWorth) + '</div><div class="hint">3 accounts · ' + money(DATA.summary.transferredToSavings) + " moved to savings</div></article>" +
+        "</div>" +
+        '<div class="dash-bottom">' +
+          '<article class="card card-pad">' +
+            '<div class="card-title">Accounts <span class="sub">All funded</span></div>' +
+            DATA.accounts.map(a => {
+              const ico = a.name === "Cash" ? "cash" : a.name === "Savings" ? "savings" : "bank";
+              return '<div class="acct"><div class="acct-ico">' + svgIco(ico, 20) + "</div><div><div class=\"name\">" + a.name + '</div><div class="type">' + a.type + "</div></div>" +
+                '<div class="bal num">' + money(a.balance) + "</div></div>";
+            }).join("") +
+          "</article>" +
+          '<article class="card card-pad">' +
+            '<div class="card-title">Recent activity <span class="sub">As of 25 Oct</span></div>' +
+            [...DATA.transactions].reverse().slice(0, 3).map(txRow).join("") +
+          "</article>" +
+        "</div>"
+      );
+    }
+
+    function filteredTx() {
+      const q = txQuery.trim().toLowerCase();
+      return [...DATA.transactions].reverse().filter(t => {
+        if (txFilter === "income" && t.type !== "income") return false;
+        if (txFilter === "expense" && t.type !== "expense") return false;
+        if (txFilter === "transfer" && t.type !== "transfer") return false;
+        if (CAT_ORDER.includes(txFilter) && t.category !== txFilter) return false;
+        if (!q) return true;
+        return (t.description + t.category + t.account).toLowerCase().includes(q);
+      });
+    }
+
+    function renderTransactions() {
+      const counts = {
+        all: DATA.transactions.length,
+        income: DATA.transactions.filter(t => t.type === "income").length,
+        expense: DATA.transactions.filter(t => t.type === "expense").length,
+        transfer: DATA.transactions.filter(t => t.type === "transfer").length
+      };
+      const chips = [
+        ["all", "All", counts.all],
+        ["income", "Income", counts.income],
+        ["expense", "Expense", counts.expense],
+        ["transfer", "Transfer", counts.transfer]
+      ].map(([id, lab, n]) =>
+        '<button class="chip" type="button" data-tx="' + id + '" aria-pressed="' + (txFilter === id) + '">' + lab + ' <span class="count">' + n + "</span></button>"
+      ).join("") + CAT_ORDER.map(c =>
+        '<button class="chip" type="button" data-tx="' + c + '" aria-pressed="' + (txFilter === c) + '"><span class="swatch" style="background:' + catColor(c) + '"></span>' + c + "</button>"
+      ).join("");
+
+      const list = filteredTx();
+      let last = "", body = "";
+      if (!list.length) {
+        body = '<p style="padding:24px;color:var(--ink-mid)">No transactions match this filter.</p>';
+      } else {
+        list.forEach(t => {
+          if (t.date !== last) {
+            body += '<div class="date-group">' + fmtDate(t.date) + "</div>";
+            last = t.date;
+          }
+          body += txRow(t);
+        });
+      }
+      return (
+        '<div class="tx-toolbar"><span style="color:var(--ink-mid);font-size:13px">Filter by type or category. Amounts include a + / − sign and an Income, Expense, or Transfer label.</span>' +
+          '<span style="margin-left:auto;color:var(--ink-soft);font-size:13px">' + list.length + " shown · PEN</span></div>" +
+        '<div class="chips" id="txChips">' + chips + "</div>" +
+        '<div class="card tx-list">' + body + "</div>"
+      );
+    }
+
+    function renderStatistics() {
+      const chips = ["All"].concat(CAT_ORDER).map(c =>
+        '<button class="chip" type="button" data-stat="' + c + '" aria-pressed="' + (statsFilter === c) + '">' +
+        (c === "All" ? "" : '<span class="swatch" style="background:' + catColor(c) + '"></span>') + c + "</button>"
+      ).join("");
+
+      return (
+        '<div class="stats-hero">' +
+          '<article class="card card-pad total-block">' +
+            '<div class="kicker">Total expenses · October 2026</div>' +
+            '<div class="big num amount-out">−' + money(DATA.summary.expenses) + "</div>" +
+            '<div class="chips" id="statChips" style="margin:16px 0 0">' + chips + "</div>" +
+            '<p id="statFilterNote" class="sub" aria-live="polite"></p>' +
+          "</article>" +
+          '<article class="card card-pad">' +
+            '<div class="card-title">May–Oct trend <span class="sub">Total spend</span></div>' +
+            '<div id="trendChart"></div>' +
+            '<p style="font-size:12px;color:var(--ink-mid);margin-top:8px">October is the lightest month in the series (−' + money(1045) + " vs July peak −" + money(1540) + ").</p>" +
+          "</article>" +
+        "</div>"
+      );
+    }
+
+    function renderMobile() {
+      return (
+        '<div class="notch"></div>' +
+        '<div class="status"><span>9:41</span><span>5G  ●●●  84%</span></div>' +
+        '<div class="m-app">' +
+          '<div class="m-word">' +
+            '<div class="sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/><g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></g></svg></div>' +
+            "Solara" +
+            '<span style="margin-left:auto;font-size:12px;font-weight:500;color:var(--ink-soft)">October</span></div>' +
+          '<div class="m-hero">' +
+            '<div class="kicker">Total expenses · this month</div>' +
+            '<div class="big num">−' + money(DATA.summary.expenses) + "</div>" +
+          "</div>" +
+          '<div class="m-periods">' +
+            '<div class="m-period"><div class="lab">Today · 25 Oct</div><div class="v amount-out">−' + money(todayExp) + '</div><div class="lab">Expense · Mobile plan</div></div>' +
+            '<div class="m-period"><div class="lab">This week</div><div class="v amount-out">−' + money(weekExp) + '</div><div class="lab">19–25 Oct</div></div>' +
+            '<div class="m-period"><div class="lab">Income</div><div class="v amount-in">+' + money(DATA.summary.income) + '</div><div class="lab">Salary</div></div>' +
+          "</div>" +
+          '<div class="m-card">' +
+            '<div class="card-title">Accounts</div>' +
+            DATA.accounts.map(a => {
+              const ico = a.name === "Cash" ? "cash" : a.name === "Savings" ? "savings" : "bank";
+              return '<div class="acct"><div class="acct-ico">' + svgIco(ico, 18) + "</div><div><div class=\"name\">" + a.name + '</div><div class="type">' + a.type + "</div></div>" +
+                '<div class="bal num">' + money(a.balance) + "</div></div>";
+            }).join("") +
+          "</div>" +
+          '<div class="m-card">' +
+            '<div class="card-title">Recent</div>' +
+            [...DATA.transactions].reverse().slice(0, 4).map(txRow).join("") +
+          "</div>" +
+        "</div>" +
+        '<div class="m-scrim" aria-hidden="true"></div>' +
+        '<nav class="m-nav" aria-label="Mobile">' +
+          '<button class="active" type="button">' + svgIco("food", 20).replace(ICO.food, '<path d="M6 19v-7H3.7L12 4.3 20.3 12H18v7h-5v-5h-2v5H6Z"/>') + "Home</button>" +
+          '<button type="button">' + svgIco("transfer", 20) + "Activity</button>" +
+          '<button class="m-fab" type="button" aria-label="Add">' + svgIco("income", 22).replace(ICO.income, '<path d="M11 11V6h2v5h5v2h-5v5h-2v-5H6v-2h5Z"/>') + "</button>" +
+          '<button type="button">' + svgIco("utilities", 20).replace(ICO.utilities, '<path d="M5 19V9h3v10H5Zm6 0V5h3v14h-3Zm6 0v-7h3v7h-3Z"/>') + "Stats</button>" +
+          '<button type="button">' + svgIco("bank", 20) + "Accounts</button>" +
+        "</nav>"
+      );
+    }
+
+    function paintCharts() {
+      const trend = document.getElementById("trendChart");
+      if (trend) trend.innerHTML = monthTrendSVG(420, 120);
+      const note = document.getElementById("statFilterNote");
+      if (note) note.textContent = statsFilter === "All" ? "All categories" : statsFilter + " selected";
+    }
+
+    function paintPages() {
+      document.getElementById("page-dashboard").innerHTML = renderDashboard();
+      document.getElementById("page-transactions").innerHTML = renderTransactions();
+      document.getElementById("page-statistics").innerHTML = renderStatistics();
+      document.getElementById("phone").innerHTML = renderMobile();
+      paintCharts();
+      bindPageEvents();
+    }
+
+    function bindPageEvents() {
+      document.querySelectorAll("[data-tx]").forEach(btn => {
+        btn.addEventListener("click", () => { txFilter = btn.getAttribute("data-tx"); paintPages(); });
+      });
+      document.querySelectorAll("[data-stat]").forEach(btn => {
+        btn.addEventListener("click", () => { statsFilter = btn.getAttribute("data-stat"); paintPages(); });
+      });
+    }
+
+    const guideFilters = document.querySelectorAll("[data-guide-filter]");
+    for (const button of guideFilters) {
+      button.addEventListener("click", () => {
+        for (const filter of guideFilters) filter.setAttribute("aria-pressed", String(filter === button));
+      });
+    }
+
+    const searchInput = document.getElementById("searchInput");
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        txQuery = searchInput.value;
+        if (document.documentElement.getAttribute("data-screen") !== "transactions") setScreen("transactions");
+        paintPages();
+      });
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.querySelectorAll(".theme-seg [data-theme]").forEach(b => {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-theme") === theme));
+      });
+    }
+    function setScreen(screen) {
+      document.documentElement.setAttribute("data-screen", screen);
+      document.querySelectorAll(".switcher [data-screen]").forEach(b => {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-screen") === screen));
+      });
+      document.querySelectorAll(".rail-item[data-go]").forEach(b => {
+        if (b.getAttribute("data-go") === screen) b.setAttribute("aria-current", "page");
+        else b.removeAttribute("aria-current");
+      });
+      const title = document.getElementById("pageTitle");
+      if (title) {
+        title.textContent = TITLES[screen] || "Home";
+        title.lang = screen === "guide" ? "es" : "en";
+      }
+    }
+
+    document.querySelectorAll(".switcher [data-screen]").forEach(b => {
+      b.addEventListener("click", () => setScreen(b.getAttribute("data-screen")));
+    });
+    document.querySelectorAll(".theme-seg [data-theme]").forEach(b => {
+      b.addEventListener("click", () => setTheme(b.getAttribute("data-theme")));
+    });
+    document.querySelectorAll(".rail-item[data-go]").forEach(b => {
+      b.addEventListener("click", () => setScreen(b.getAttribute("data-go")));
+    });
+    document.querySelectorAll("[data-theme-toggle]").forEach(b => {
+      b.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+        setTheme(next);
+      });
+    });
+
+    const params = new URLSearchParams(location.search);
+    if (params.get("capture") === "1") document.documentElement.classList.add("capture");
+    if (params.get("theme") === "dark" || params.get("theme") === "light") setTheme(params.get("theme"));
+    if (params.get("screen")) setScreen(params.get("screen"));
+    else setScreen("dashboard");
+
+    paintPages();
+    if (!params.get("screen")) setScreen("dashboard");
+
+    window.__solara = { setTheme, setScreen, DATA };
+  })();
+  </script>
+</body>
+</html>

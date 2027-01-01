@@ -1,5 +1,7 @@
 # Brand System Implementation Plan
 
+> Historical plan for the September 2026 branding proposal. The later Solara C v2 decision supersedes its visual direction and backlog. Start with the [Solara migration plan](../solara/MIGRATION_PLAN.md).
+
 Status: planning only
 
 Audit date: 2026-09-09

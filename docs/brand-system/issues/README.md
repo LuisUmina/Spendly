@@ -1,6 +1,8 @@
 # Branding Issues
 
-These documents are the repository copies of the published, dependency-aware GitHub issues. Keep each issue limited to one focused pull request and preserve the scope and dependency sections when implementation begins.
+> Historical issue drafts. The GitHub issues were removed when the backlog moved to Linear. See the [Solara migration plan](../../solara/MIGRATION_PLAN.md) for the current tasks.
+
+These documents are the repository copies of the published September GitHub issues. They preserve the original scope and dependencies for reference.
 
 | Issue | Repository draft | Dependencies |
 | ---: | --- | --- |
@@ -45,4 +47,4 @@ These documents are the repository copies of the published, dependency-aware Git
 #13-#18        -> #19 Final visual regression review
 ```
 
-The recommended first implementation issue is [#1: Generate shared semantic brand tokens](https://github.com/LuisUmina/Spendly/issues/1).
+The first issue from this plan, generating shared semantic brand tokens, was completed in [PR #23](https://github.com/LuisUmina/Spendly/pull/23).
