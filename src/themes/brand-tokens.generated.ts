@@ -1,146 +1,149 @@
 /*
  * Generated TypeScript brand tokens. Do not edit directly.
- * Source: docs/brand-system/design-tokens.v3.generic.json
- * Source version: 0.3.0
+ * Source: docs/solara/design-tokens.cobalt.json
+ * Source version: 2.0.0
  * Run: npm run brand:tokens
  */
 export const brandTokenMeta = {
-    "name": "Generic Personal Rebrand System",
-    "version": "0.3.0",
-    "concept": "Quiet interfaces. Bold moments.",
-    "intent": "A reusable, project-agnostic branding and UI system for rebranding self-hosted or custom applications.",
-    "principles": [
-        "Project-agnostic and reusable",
-        "Premium and minimal by default",
-        "Light and dark themes must both be first-class",
-        "Semantic tokens over raw values",
-        "Whitespace before ornament",
-        "Motion should clarify, not distract",
-        "Accessibility is part of the visual system"
-    ]
+    "name": "Solara C v2 — Cobalt",
+    "version": "2.0.0",
+    "reference": "docs/solara/solara-c-v2-cobalt.html",
+    "issue": "LUI-14"
 } as const;
 
 export const brandThemeTokens = {
     "light": {
         "color": {
             "bg": {
-                "canvas": "#FFFFFF",
-                "subtle": "#F5F5F7",
-                "soft": "#F7F8FA",
-                "elevated": "#FFFFFF",
-                "inverse": "#050505"
+                "canvas": "#F5F6F8",
+                "subtle": "#ECEFF4",
+                "dim": "#E8EBF0",
+                "inverse": "#2549D4"
             },
             "surface": {
                 "default": "#FFFFFF",
-                "muted": "#F5F5F7",
-                "raised": "#FFFFFF",
-                "panel": "#FBFBFC",
-                "dark": "#050505"
+                "lowest": "#FFFFFF",
+                "muted": "#ECEFF4",
+                "container": "#EFF1F5",
+                "raised": "#E8ECF3",
+                "highest": "#E0E5EF"
             },
             "text": {
-                "primary": "#111111",
-                "secondary": "#5F6368",
-                "tertiary": "#8B9097",
+                "primary": "#161B26",
+                "secondary": "#384253",
+                "tertiary": "#505C70",
                 "inverse": "#FFFFFF",
-                "link": "#0A6CFF"
+                "link": "#2549D4"
             },
             "border": {
-                "subtle": "#E6E7EA",
-                "strong": "#D2D5DA",
-                "focus": "#0A6CFF"
+                "subtle": "#CCD3DF",
+                "control": "#68768C",
+                "focus": "#2549D4"
             },
             "accent": {
-                "primary": "#0A6CFF",
-                "primaryHover": "#005BD8",
-                "cyan": "#3BC8FF",
-                "violet": "#6E5CFF",
-                "magenta": "#D84CA3",
-                "orange": "#FF7A1A",
-                "success": "#1E9E57",
-                "warning": "#C98500",
-                "danger": "#D92D20"
+                "primary": "#2549D4",
+                "onPrimary": "#FFFFFF",
+                "primaryContainer": "#E1E8FF",
+                "onPrimaryContainer": "#1D36A1",
+                "secondary": "#475670",
+                "secondaryContainer": "#E5EAFA",
+                "onSecondaryContainer": "#283958",
+                "tertiary": "#45576C",
+                "tertiaryContainer": "#E2E9F3"
             },
-            "chart": {
-                "series1": "#0A6CFF",
-                "series2": "#6E5CFF",
-                "series3": "#3BC8FF",
-                "series4": "#1E9E57",
-                "series5": "#C98500",
-                "series6": "#D92D20",
-                "grid": "#E6E7EA"
+            "feedback": {
+                "success": "#116044",
+                "successContainer": "#E0F2E9",
+                "onSuccessContainer": "#134C38",
+                "warning": "#7D481B",
+                "warningContainer": "#F8E9DA",
+                "onWarningContainer": "#653415",
+                "error": "#A53042",
+                "onError": "#FFFFFF",
+                "errorContainer": "#FBE5EA",
+                "onErrorContainer": "#7D2533"
             },
-            "gradient": {
-                "spectral": "linear-gradient(90deg,#0A6CFF 0%,#55C7FF 24%,#6E5CFF 50%,#D84CA3 73%,#FF7A1A 100%)",
-                "haloBlue": "radial-gradient(circle at 50% 50%,rgba(48,115,255,.28),rgba(83,155,255,.12) 35%,rgba(255,255,255,0) 72%)",
-                "haloSpectral": "conic-gradient(from 220deg at 50% 50%,rgba(10,108,255,.38),rgba(110,92,255,.26),rgba(216,76,163,.18),rgba(255,122,26,.16),rgba(10,108,255,.38))"
+            "financial": {
+                "income": "#116044",
+                "incomeContainer": "#E0F2E9",
+                "onIncomeContainer": "#134C38",
+                "expense": "#A52F43",
+                "expenseContainer": "#FBE5EA",
+                "onExpenseContainer": "#7D2533",
+                "transfer": "#2549D4"
             }
         },
         "shadow": {
-            "sm": "0 1px 2px rgba(0,0,0,.05)",
-            "md": "0 8px 28px rgba(0,0,0,.08)",
-            "lg": "0 22px 60px rgba(0,0,0,.12)",
-            "glow": "0 0 80px rgba(46,116,255,.18)"
+            "card": "0 1px 2px #161B260D, 0 8px 24px #161B260A",
+            "navigation": "0 1px 2px #161B260D, 0 8px 24px #161B260A",
+            "floatingAction": "0 4px 12px #2549D438"
         }
     },
     "dark": {
         "color": {
             "bg": {
-                "canvas": "#0A0A0B",
-                "subtle": "#101113",
-                "soft": "#15171A",
-                "elevated": "#111214",
-                "inverse": "#FFFFFF"
+                "canvas": "#111318",
+                "subtle": "#171A21",
+                "dim": "#0C0E13",
+                "inverse": "#AAB9FF"
             },
             "surface": {
-                "default": "#111214",
-                "muted": "#15171A",
-                "raised": "#181A1E",
-                "panel": "#0D0E10",
-                "dark": "#050505"
+                "default": "#1D2028",
+                "lowest": "#0C0E13",
+                "muted": "#171A21",
+                "container": "#1D2028",
+                "raised": "#272B36",
+                "highest": "#303543"
             },
             "text": {
-                "primary": "#F5F7FA",
-                "secondary": "#B2B8C0",
-                "tertiary": "#858C95",
-                "inverse": "#111111",
-                "link": "#5EA1FF"
+                "primary": "#F1F3F8",
+                "secondary": "#C2C9D7",
+                "tertiary": "#A8B1C3",
+                "inverse": "#15235B",
+                "link": "#AAB9FF"
             },
             "border": {
-                "subtle": "#25282D",
-                "strong": "#343942",
-                "focus": "#5EA1FF"
+                "subtle": "#414959",
+                "control": "#8390A6",
+                "focus": "#AAB9FF"
             },
             "accent": {
-                "primary": "#5EA1FF",
-                "primaryHover": "#87B8FF",
-                "cyan": "#6DDCFF",
-                "violet": "#9A8CFF",
-                "magenta": "#F076C4",
-                "orange": "#FFA24D",
-                "success": "#54C27D",
-                "warning": "#F0B450",
-                "danger": "#FF8375"
+                "primary": "#AAB9FF",
+                "onPrimary": "#15235B",
+                "primaryContainer": "#202D59",
+                "onPrimaryContainer": "#DCE3FF",
+                "secondary": "#BEC9E2",
+                "secondaryContainer": "#2C354D",
+                "onSecondaryContainer": "#DEE7FB",
+                "tertiary": "#B5C3D7",
+                "tertiaryContainer": "#283343"
             },
-            "chart": {
-                "series1": "#5EA1FF",
-                "series2": "#9A8CFF",
-                "series3": "#6DDCFF",
-                "series4": "#54C27D",
-                "series5": "#F0B450",
-                "series6": "#FF8375",
-                "grid": "#2A2E34"
+            "feedback": {
+                "success": "#84D8AD",
+                "successContainer": "#203B31",
+                "onSuccessContainer": "#BCEBD3",
+                "warning": "#FFBE89",
+                "warningContainer": "#432E24",
+                "onWarningContainer": "#FFDBC0",
+                "error": "#FFACB8",
+                "onError": "#521423",
+                "errorContainer": "#48242D",
+                "onErrorContainer": "#FFD7DF"
             },
-            "gradient": {
-                "spectral": "linear-gradient(90deg,#5EA1FF 0%,#6DDCFF 24%,#9A8CFF 50%,#F076C4 73%,#FFA24D 100%)",
-                "haloBlue": "radial-gradient(circle at 50% 50%,rgba(94,161,255,.28),rgba(94,161,255,.08) 36%,rgba(10,10,11,0) 74%)",
-                "haloSpectral": "conic-gradient(from 220deg at 50% 50%,rgba(94,161,255,.42),rgba(154,140,255,.28),rgba(240,118,196,.24),rgba(255,162,77,.20),rgba(94,161,255,.42))"
+            "financial": {
+                "income": "#84D8AD",
+                "incomeContainer": "#203B31",
+                "onIncomeContainer": "#BCEBD3",
+                "expense": "#FFABB9",
+                "expenseContainer": "#48242D",
+                "onExpenseContainer": "#FFD7DF",
+                "transfer": "#AAB9FF"
             }
         },
         "shadow": {
-            "sm": "0 1px 2px rgba(0,0,0,.28)",
-            "md": "0 10px 30px rgba(0,0,0,.35)",
-            "lg": "0 24px 68px rgba(0,0,0,.45)",
-            "glow": "0 0 100px rgba(94,161,255,.20)"
+            "card": "none",
+            "navigation": "0 1px 0 rgba(255,255,255,.04), 0 8px 24px rgba(0,0,0,.40)",
+            "floatingAction": "0 4px 16px rgba(0, 0, 0, .45)"
         }
     }
 } as const;
@@ -148,63 +151,79 @@ export const brandThemeTokens = {
 export const brandSharedTokens = {
     "typography": {
         "fontFamily": {
-            "sans": "Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-            "mono": "'SFMono-Regular', Consolas, 'Liberation Mono', monospace"
+            "sans": "Roboto, \"Segoe UI\", system-ui, sans-serif",
+            "mono": "Consolas, ui-monospace, monospace"
         },
         "scale": {
-            "display": {
-                "size": "clamp(3rem,7vw,7.5rem)",
-                "weight": 500,
-                "lineHeight": 0.94,
-                "tracking": "-0.055em"
+            "statisticsTotal": {
+                "size": "40px",
+                "lineHeight": "48px",
+                "weight": 600,
+                "tracking": "-0.8px"
             },
-            "h1": {
-                "size": "clamp(2.5rem,5vw,5rem)",
-                "weight": 500,
-                "lineHeight": 1,
-                "tracking": "-0.045em"
+            "mobileTotal": {
+                "size": "clamp(30px, 10vw, 40px)",
+                "lineHeight": 1.12,
+                "weight": 650,
+                "tracking": "-0.035em"
             },
-            "h2": {
-                "size": "clamp(2rem,3.5vw,3.75rem)",
-                "weight": 500,
-                "lineHeight": 1.04,
-                "tracking": "-0.04em"
+            "summaryAmount": {
+                "size": "clamp(22px, 3vw, 34px)",
+                "lineHeight": 1.15,
+                "weight": 600,
+                "tracking": "-0.035em"
             },
-            "h3": {
-                "size": "1.75rem",
-                "weight": 500,
-                "lineHeight": 1.1,
+            "summaryAmountCompact": {
+                "size": "clamp(17px, 4vw, 25px)",
+                "lineHeight": 1.15,
+                "weight": 600,
+                "tracking": "-0.035em"
+            },
+            "screenTitle": {
+                "size": "22px",
+                "lineHeight": "28px",
+                "weight": 600,
                 "tracking": "-0.025em"
             },
-            "bodyLg": {
-                "size": "1.25rem",
-                "weight": 400,
-                "lineHeight": 1.45
+            "screenTitleCompact": {
+                "size": "20px",
+                "lineHeight": "28px",
+                "weight": 600,
+                "tracking": "-0.025em"
+            },
+            "cardTitle": {
+                "size": "15px",
+                "lineHeight": "20px",
+                "weight": 650,
+                "tracking": "0.1px"
             },
             "body": {
-                "size": "1rem",
+                "size": "14px",
+                "lineHeight": "20px",
                 "weight": 400,
-                "lineHeight": 1.55
+                "tracking": "0.15px"
             },
-            "small": {
-                "size": ".875rem",
-                "weight": 400,
-                "lineHeight": 1.45
+            "metadata": {
+                "size": "12px",
+                "lineHeight": "20px",
+                "weight": 400
             },
             "label": {
-                "size": ".8125rem",
-                "weight": 500,
-                "lineHeight": 1.2,
-                "tracking": "0"
+                "size": "11px",
+                "lineHeight": "20px",
+                "weight": 600,
+                "tracking": "0.6px"
             }
         }
     },
     "radius": {
         "xs": "8px",
         "sm": "12px",
-        "md": "18px",
-        "lg": "28px",
-        "xl": "36px",
+        "md": "16px",
+        "lg": "20px",
+        "summary": "24px",
+        "xl": "28px",
+        "navigation": "32px",
         "pill": "999px"
     },
     "space": {
@@ -215,102 +234,81 @@ export const brandSharedTokens = {
         "5": "20px",
         "6": "24px",
         "8": "32px",
-        "10": "40px",
-        "12": "48px",
-        "16": "64px",
-        "20": "80px",
-        "24": "96px",
-        "32": "128px"
+        "10": "40px"
     },
     "layout": {
-        "contentWidth": "1180px",
-        "maxWidth": "1440px",
-        "gutter": "clamp(20px,4vw,64px)",
-        "sectionY": "clamp(72px,10vw,160px)",
-        "gridGap": "clamp(12px,1.5vw,24px)",
-        "sidebarWidth": "280px",
-        "headerHeight": "68px"
+        "sidebarWidth": "88px",
+        "sidebarCompactWidth": "64px",
+        "headerHeight": "64px",
+        "gutter": "24px",
+        "gutterCompact": "12px",
+        "gutterMobile": "16px",
+        "desktopCardsBreakpoint": "1180px",
+        "compactBreakpoint": "700px",
+        "mobileTitleBreakpoint": "480px"
     },
     "motion": {
         "durations": {
-            "fast": "120ms",
-            "base": "220ms",
-            "slow": "420ms"
+            "theme": "0ms",
+            "selection": "0ms"
         },
         "easing": {
-            "standard": "cubic-bezier(.2,.8,.2,1)",
-            "enter": "cubic-bezier(.16,1,.3,1)",
-            "exit": "cubic-bezier(.4,0,1,1)"
+            "standard": "cubic-bezier(0.2, 0, 0, 1)"
         },
         "patterns": {
-            "hover": "opacity, subtle translateY(-1px), or slight scale",
-            "reveal": "opacity + translateY(6-12px)",
-            "modal": "opacity + scale(.98 to 1)",
-            "drawer": "translateX or translateY only",
-            "reduceMotion": "remove movement, keep fade or instant change"
+            "reduceMotion": "instant"
         }
     },
     "components": {
         "button": {
-            "height": {
-                "sm": "36px",
-                "md": "44px",
-                "lg": "52px"
-            },
-            "radius": "999px",
-            "paddingX": {
-                "sm": "16px",
-                "md": "20px",
-                "lg": "26px"
-            }
+            "height": "44px",
+            "radius": "12px"
         },
         "input": {
-            "height": "48px",
-            "radius": "14px",
+            "height": "40px",
+            "radius": "8px",
             "borderWidth": "1px"
         },
-        "textarea": {
-            "radius": "16px",
-            "padding": "14px 16px"
+        "focus": {
+            "width": "2px",
+            "offset": "3px",
+            "searchOffset": "2px"
         },
-        "select": {
-            "height": "48px",
-            "radius": "14px"
+        "chip": {
+            "radius": "8px"
         },
         "card": {
-            "radius": "28px",
-            "padding": "clamp(24px,3vw,48px)",
+            "radius": "20px",
+            "padding": "20px",
             "borderWidth": "1px"
         },
-        "modal": {
-            "radius": "28px",
-            "padding": "32px"
+        "summaryCard": {
+            "minHeight": "120px",
+            "gap": "16px",
+            "compactGap": "8px"
         },
-        "table": {
-            "rowHeight": "48px",
-            "headerWeight": "500",
-            "dividerStyle": "subtle"
+        "mobileSummary": {
+            "radius": "24px",
+            "cardGap": "10px"
         },
-        "toast": {
-            "radius": "18px",
-            "padding": "16px 18px"
-        },
-        "tooltip": {
-            "radius": "12px",
-            "padding": "8px 10px"
-        },
-        "badge": {
-            "radius": "999px",
-            "padding": "6px 10px"
-        },
-        "tabs": {
+        "search": {
             "height": "40px",
-            "radius": "999px"
+            "radius": "28px"
         },
-        "chart": {
-            "cornerRadius": "10px",
-            "gridStrokeWidth": "1px",
-            "legend": "only when needed"
+        "floatingAction": {
+            "size": "56px",
+            "mobileSize": "52px",
+            "radius": "16px"
+        },
+        "mobileNavigation": {
+            "height": "64px",
+            "radius": "32px",
+            "targetHeight": "44px"
+        },
+        "icon": {
+            "regular": "20px",
+            "compact": "16px",
+            "accountRadius": "12px"
         }
     }
 } as const;
