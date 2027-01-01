@@ -1,6 +1,6 @@
 # Branding Issues
 
-> Historical issue drafts. See the [Solara migration plan](../../solara/MIGRATION_PLAN.md) for how each issue maps to the current direction.
+> Historical issue drafts. The GitHub issues were removed when the backlog moved to Linear. See the [Solara migration plan](../../solara/MIGRATION_PLAN.md) for the current tasks.
 
 These documents are the repository copies of the published September GitHub issues. They preserve the original scope and dependencies for reference.
 
@@ -47,4 +47,4 @@ These documents are the repository copies of the published September GitHub issu
 #13-#18        -> #19 Final visual regression review
 ```
 
-The first issue from this plan, [#1: Generate shared semantic brand tokens](https://github.com/LuisUmina/Spendly/issues/1), was completed in [PR #23](https://github.com/LuisUmina/Spendly/pull/23).
+The first issue from this plan, generating shared semantic brand tokens, was completed in [PR #23](https://github.com/LuisUmina/Spendly/pull/23).
