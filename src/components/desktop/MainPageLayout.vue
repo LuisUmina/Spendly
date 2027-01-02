@@ -17,7 +17,7 @@
         </div>
 
         <div :class="{ 'layout-content-wrapper': !noNavbar }">
-            <div class="layout-navbar navbar-blur">
+            <div class="layout-navbar">
                 <div class="navbar-content-container">
                     <div class="navbar-content d-flex h-100 align-center">
                         <v-btn class="ms-n2 d-lg-none" color="default" variant="text"
@@ -315,9 +315,18 @@ function showAddDialogInTransactionListPage(): void {
 
 <style>
 .top-navigation-button.v-btn {
-    width: 40px;
-    min-width: 40px;
-    border-radius: 10px;
+    width: var(--brand-component-input-height);
+    min-width: var(--brand-component-input-height);
+    border-radius: var(--brand-component-button-radius);
+}
+
+.top-navigation-button.v-btn.v-btn--active {
+    background: var(--brand-color-accent-primary-container);
+    color: var(--brand-color-accent-on-primary-container) !important;
+}
+
+.top-navigation-button.v-btn:focus-visible {
+    outline-offset: calc(-1 * var(--brand-component-focus-width));
 }
 
 .top-navigation-button.v-btn:not(.v-btn--active) {
@@ -328,7 +337,7 @@ function showAddDialogInTransactionListPage(): void {
     --v-btn-height: 32px;
     width: 38px;
     min-width: 38px;
-    border-radius: 10px;
+    border-radius: var(--brand-component-button-radius);
 }
 
 .user-avatar-image {

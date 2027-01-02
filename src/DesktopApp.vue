@@ -102,6 +102,12 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', fun
     }
 });
 
+watch(() => theme.current.value.colors.background, (background) => {
+    if (typeof background === 'string') {
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
+    }
+}, { immediate: true });
+
 let localeDefaultSettings = initLocale(userStore.currentUserLanguage, settingsStore.appSettings.timeZone);
 settingsStore.updateLocalizedDefaultSettings(localeDefaultSettings);
 

@@ -11,9 +11,9 @@
 }
 
 .auth-app-title {
-    font-size: 1.5rem;
-    font-weight: 500;
-    line-height: 1.5rem;
+    font-size: var(--brand-type-screen-title-size);
+    font-weight: var(--brand-type-screen-title-weight);
+    line-height: var(--brand-type-screen-title-line-height);
     color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
     align-self: center;
 }
@@ -25,25 +25,35 @@
 .auth-card {
     border-radius: var(--ebk-radius-xl);
     background: rgb(var(--v-theme-surface));
-    box-shadow: -1rem 0 3rem rgba(var(--ebk-shadow-color), 0.035);
+    box-shadow: var(--brand-shadow-card);
+}
+
+.auth-card .text-headline-small {
+    font-size: var(--brand-type-screen-title-size) !important;
+    font-weight: var(--brand-type-screen-title-weight);
+    line-height: var(--brand-type-screen-title-line-height);
+    letter-spacing: var(--brand-type-screen-title-tracking) !important;
+}
+
+.auth-logo:focus-within,
+a:focus-visible > .auth-logo {
+    outline: var(--brand-component-focus-width) solid var(--brand-color-border-focus);
+    outline-offset: var(--brand-component-focus-offset);
 }
 
 .auth-message,
 .auth-links,
 .auth-powered-by {
-    color: rgba(var(--v-theme-on-surface), 0.8);
+    color: var(--brand-color-text-secondary);
 }
 
 .auth-footer {
-    color: rgba(var(--v-theme-on-surface), 0.8);
+    color: var(--brand-color-text-secondary);
 }
 
 .auth-image-background {
     overflow: hidden;
-    background:
-        radial-gradient(circle at 82% 16%, rgba(var(--v-theme-primary), 0.1), transparent 22rem),
-        linear-gradient(145deg, rgba(var(--v-theme-primary), 0.035), transparent 52%),
-        rgb(var(--ebk-auth-background));
+    background: var(--ebk-auth-background);
 }
 
 .auth-img-footer {
@@ -132,9 +142,9 @@
     .auth-illustration__accent-stroke--wide { stroke-width: 18; }
     .auth-illustration__on-accent { fill: none; stroke: rgb(var(--v-theme-on-primary)); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
     .auth-illustration__on-accent--small { stroke-width: 6; }
-    .auth-illustration__coin { fill: rgb(var(--v-theme-primary)); stroke: rgb(var(--ebk-auth-background)); stroke-width: 12; }
+    .auth-illustration__coin { fill: rgb(var(--v-theme-primary)); stroke: var(--ebk-auth-background); stroke-width: 12; }
     .auth-illustration__coin-mark { fill: none; stroke: rgb(var(--v-theme-on-primary)); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
-    .auth-illustration__shield { fill: rgb(var(--v-theme-primary)); stroke: rgb(var(--ebk-auth-background)); stroke-width: 12; stroke-linejoin: round; }
+    .auth-illustration__shield { fill: rgb(var(--v-theme-primary)); stroke: var(--ebk-auth-background); stroke-width: 12; stroke-linejoin: round; }
     .auth-illustration__step-line { fill: none; stroke: rgba(var(--v-theme-primary), 0.19); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 4 8; }
     .auth-illustration__step-dot { stroke: rgba(var(--v-theme-primary), 0.24); stroke-width: 3; }
 

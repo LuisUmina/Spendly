@@ -18,7 +18,7 @@
                     </v-avatar>
                     <div class="d-flex flex-column gap-1 text-truncate">
                         <span class="overview-widget__caption text-body-medium">{{ tt(item.title) }}</span>
-                        <span class="overview-widget__amount text-title-large text-truncate" :class="{ 'text-primary': item.color === 'primary' }" v-if="!loading || (allAccounts && allAccounts.length)">{{ item.value }}</span>
+                        <span class="overview-widget__amount text-title-large text-truncate" v-if="!loading || (allAccounts && allAccounts.length)">{{ item.value }}</span>
                         <v-skeleton-loader class="skeleton-no-margin pb-2" style="margin-top: 6px" width="120px" type="text" :loading="true" v-else-if="loading && (!allAccounts || !allAccounts.length)"></v-skeleton-loader>
                     </div>
                 </div>

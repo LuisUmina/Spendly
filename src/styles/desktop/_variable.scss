@@ -1,64 +1,62 @@
 :root {
-    --v-font-body: Inter, sans-serif, -apple-system, blinkmacsystemfont, Segoe UI, roboto, Helvetica Neue, arial, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;
-    --v-expand-panel-title-bg: rgba(var(--v-theme-on-surface), 0.04);
-    --v-expand-panel-disabled-title-bg: rgba(var(--v-theme-on-surface), 0.02);
-    --v-card-title-bg: rgba(var(--v-theme-on-surface), 0.04);
-
-    --dp-font-size: 0.9375rem;
+    --v-font-body: var(--brand-font-family-sans);
+    --dp-font-size: var(--brand-type-body-size);
 
     --ebk-icon-font-size: 28px;
-    --ebk-icon-default-color: #000;
+    --ebk-icon-default-color: var(--brand-color-text-primary);
 
-    --ebk-primary-color: 198, 126, 72;
     --ebk-sidebar-width: 16rem;
-    --ebk-navbar-height: 4rem;
-    --ebk-page-gutter: clamp(0.875rem, 0.6vw, 0.6rem);
+    --ebk-navbar-height: var(--brand-layout-header-height);
+    --ebk-page-gutter: var(--brand-layout-gutter-compact);
 
-    --ebk-space-1: 0.25rem;
-    --ebk-space-2: 0.5rem;
-    --ebk-space-3: 0.75rem;
-    --ebk-space-4: 1rem;
-    --ebk-space-5: 1.25rem;
-    --ebk-space-6: 1.5rem;
+    --ebk-space-1: var(--brand-space-1);
+    --ebk-space-2: var(--brand-space-2);
+    --ebk-space-3: var(--brand-space-3);
+    --ebk-space-4: var(--brand-space-4);
+    --ebk-space-5: var(--brand-space-5);
+    --ebk-space-6: var(--brand-space-6);
 
-    --ebk-radius-sm: 0.375rem;
-    --ebk-radius-md: 0.625rem;
-    --ebk-radius-lg: 0.75rem;
-    --ebk-radius-xl: 1rem;
+    --ebk-radius-sm: var(--brand-radius-xs);
+    --ebk-radius-md: var(--brand-radius-sm);
+    --ebk-radius-lg: var(--brand-radius-md);
+    --ebk-radius-xl: var(--brand-radius-lg);
 
     --ebk-transition-fast: 150ms ease;
-    --ebk-transition-base: 200ms cubic-bezier(0.2, 0, 0, 1);
+    --ebk-transition-base: 200ms var(--brand-motion-easing-standard);
+}
 
-    --ebk-surface: 255, 255, 255;
-    --ebk-surface-muted: 248, 247, 245;
-    --ebk-surface-raised: 255, 255, 255;
-    --ebk-auth-background: 250, 248, 244;
-    --ebk-code-background: 239, 239, 239;
-    --ebk-border: 54, 47, 42;
-    --ebk-shadow-color: 68, 48, 34;
-    --ebk-shadow-sm: 0 1px 2px rgba(var(--ebk-shadow-color), 0.05), 0 3px 10px rgba(var(--ebk-shadow-color), 0.035);
-    --ebk-shadow-md: 0 7px 24px rgba(var(--ebk-shadow-color), 0.1);
-    --ebk-shadow-lg: 0 16px 44px rgba(var(--ebk-shadow-color), 0.16);
-    --ebk-focus-ring: 0 0 0 3px rgba(var(--ebk-primary-color), 0.16);
+.v-theme--light,
+.v-theme--dark {
+    --v-expand-panel-title-bg: var(--brand-color-surface-container);
+    --v-expand-panel-disabled-title-bg: var(--brand-color-surface-muted);
+    --v-card-title-bg: var(--brand-color-surface-container);
+    --ebk-surface-muted: var(--brand-color-surface-muted);
+    --ebk-surface-raised: var(--v-theme-surface-light);
+    --ebk-auth-background: var(--brand-color-bg-canvas);
+    --ebk-code-background: var(--brand-color-surface-raised);
+    --ebk-border: var(--v-theme-on-surface);
+    --ebk-shadow-color: var(--v-shadow-key-umbra-color);
+    --ebk-shadow-sm: var(--brand-shadow-card);
+    --ebk-shadow-md: var(--brand-shadow-navigation);
+    --ebk-shadow-lg: var(--brand-shadow-navigation);
+    --ebk-card-border: transparent;
+    --ebk-filter-selected-bg: var(--brand-color-accent-primary-container);
+    --ebk-filter-selected-text: var(--brand-color-accent-on-primary-container);
+    --ebk-filter-selected-border: transparent;
 }
 
 .v-theme--dark {
-    --v-expand-panel-title-bg: rgba(var(--v-theme-on-surface), 0.04);
-    --v-expand-panel-disabled-title-bg: rgba(var(--v-theme-on-surface), 0.02);
-    --v-card-title-bg: rgba(var(--v-theme-on-surface), 0.04);
+    --ebk-card-border: var(--brand-color-border-subtle);
+    --ebk-filter-selected-bg: var(--brand-color-surface-highest);
+    --ebk-filter-selected-text: var(--brand-color-text-primary);
+    --ebk-filter-selected-border: var(--brand-color-accent-primary);
+}
 
-    --ebk-icon-default-color: #fff;
-
-    --ebk-surface: 28, 26, 24;
-    --ebk-surface-muted: 35, 32, 29;
-    --ebk-surface-raised: 39, 36, 33;
-    --ebk-auth-background: 32, 33, 34;
-    --ebk-code-background: 33, 33, 33;
-    --ebk-border: 236, 226, 217;
-    --ebk-shadow-color: 0, 0, 0;
-    --ebk-shadow-sm: 0 1px 2px rgba(var(--ebk-shadow-color), 0.18), 0 4px 14px rgba(var(--ebk-shadow-color), 0.14);
-    --ebk-shadow-md: 0 9px 28px rgba(var(--ebk-shadow-color), 0.28);
-    --ebk-shadow-lg: 0 18px 50px rgba(var(--ebk-shadow-color), 0.42);
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --ebk-transition-fast: var(--brand-motion-duration-selection);
+        --ebk-transition-base: var(--brand-motion-duration-selection);
+    }
 }
 
 .pin-codes-input {

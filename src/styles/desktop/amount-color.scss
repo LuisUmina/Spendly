@@ -11,7 +11,7 @@
     }
 
     .text-expense {
-        color: rgb(var(--ebk-amount-color-green));
+        color: var(--brand-color-financial-income);
     }
 
     .bg-expense {
@@ -27,7 +27,7 @@
     }
 
     .text-income {
-        color: rgb(var(--ebk-amount-color-green));
+        color: var(--brand-color-financial-income);
     }
 
     .bg-income {
@@ -43,7 +43,7 @@
     }
 
     .text-expense {
-        color: rgb(var(--ebk-amount-color-red));
+        color: var(--brand-color-financial-expense);
     }
 
     .bg-expense {
@@ -59,7 +59,7 @@
     }
 
     .text-income {
-        color: rgb(var(--ebk-amount-color-red));
+        color: var(--brand-color-financial-expense);
     }
 
     .bg-income {
@@ -75,7 +75,7 @@
     }
 
     .text-expense {
-        color: rgb(var(--ebk-amount-color-yellow));
+        color: var(--brand-color-feedback-warning);
     }
 
     .bg-expense {
@@ -91,7 +91,7 @@
     }
 
     .text-income {
-        color: rgb(var(--ebk-amount-color-yellow));
+        color: var(--brand-color-feedback-warning);
     }
 
     .bg-income {
