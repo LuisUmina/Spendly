@@ -51,7 +51,7 @@
                         </f7-chip>
                         <f7-chip outline
                                  :text="selectedItem.displayPercent"
-                                 :style="getColorStyle(selectedItem?.color, '--f7-chip-outline-border-color')"
+                                 :style="{ '--f7-chip-outline-border-color': selectedItem.color }"
                                  v-else-if="!skeleton"></f7-chip>
                     </p>
                     <p v-else-if="showPercent && (!validItems || !validItems.length || !selectedItem || selectedItem.value < 0)">
@@ -61,8 +61,8 @@
                         <span class="skeleton-text" v-if="skeleton">Name</span>
                         <span v-else-if="!skeleton && selectedItem.displayName">{{ selectedItem.displayName }}</span>
                         <span class="skeleton-text" v-if="skeleton">Value</span>
-                        <span v-else-if="!skeleton && showValue" :style="getColorStyle(selectedItem?.color)">{{ selectedItem.displayValue }}</span>
-                        <f7-icon class="item-navigate-icon icon-with-direction" f7="chevron_right" v-if="enableClickItem"></f7-icon>
+                        <span v-else-if="!skeleton && showValue">{{ selectedItem.displayValue }}</span>
+                        <f7-icon class="item-navigate-icon icon-with-direction" aria-hidden="true" f7="chevron_right" v-if="enableClickItem"></f7-icon>
                     </f7-link>
                     <f7-link :no-link-class="true" v-else-if="!validItems || !validItems.length">
                         {{ tt('No transaction data') }}
@@ -147,18 +147,6 @@ const itemCommonDashOffset = computed<number>(() => {
 
     return offset;
 });
-
-function getColorStyle(color: ColorStyleValue, additionalFieldName?: string): Record<string, string> {
-    const ret: Record<string, string> = {
-        color: color
-    };
-
-    if (additionalFieldName) {
-        ret[additionalFieldName] = color;
-    }
-
-    return ret;
-}
 
 function getItemStrokeDash(item: CommonPieChartDataItem): string {
     const length = item.paintPercent * circumference;
@@ -267,7 +255,7 @@ function clickItem(item: CommonPieChartDataItem): void {
 }
 
 .pie-chart-toolbox-info .item-navigate-icon {
-    color: rgba(0, 0, 0, 0.2);
+    color: var(--brand-color-border-control);
     font-size: 18px;
     font-weight: bold;
     padding-inline-start: 4px;

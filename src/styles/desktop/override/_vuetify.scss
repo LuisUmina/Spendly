@@ -383,7 +383,7 @@
         color: var(--brand-color-feedback-error);
     }
 
-    .v-field__input::placeholder {
+    &:is(.v-field--no-label, .v-field--active) .v-field__input::placeholder {
         color: var(--brand-color-text-tertiary);
         opacity: 1;
     }
@@ -579,6 +579,18 @@
 .skeleton-no-margin .v-skeleton-loader__text,
 .skeleton-no-margin .v-skeleton-loader__avatar {
     margin: 0;
+}
+
+@media (forced-colors: none) {
+    .v-skeleton-loader .v-skeleton-loader__bone {
+        background: var(--brand-color-surface-raised);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .v-skeleton-loader__bone::after {
+        animation: none;
+    }
 }
 
 .disable-tab-transition {

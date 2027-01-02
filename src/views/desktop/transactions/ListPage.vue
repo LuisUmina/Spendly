@@ -11,8 +11,9 @@
             </div>
             <v-divider class="my-2" />
             <div class="my-2">
-                <span class="mx-3 text-body-medium">{{ tt('Transaction Type') }}</span>
+                <span id="transaction-type-filter-label" class="mx-3 text-body-medium">{{ tt('Transaction Type') }}</span>
                 <v-select
+                    aria-labelledby="transaction-type-filter-label"
                     item-title="displayName"
                     item-value="type"
                     class="mt-1"
@@ -29,8 +30,9 @@
                 />
             </div>
             <div class="my-2" v-if="pageType === TransactionListPageType.List.type || pageType === TransactionListPageType.Gallery.type">
-                <span class="mx-3 text-body-medium">{{ tt('Transactions Per Page') }}</span>
+                <span id="transactions-per-page-label" class="mx-3 text-body-medium">{{ tt('Transactions Per Page') }}</span>
                 <v-select class="mt-1" density="compact"
+                          aria-labelledby="transactions-per-page-label"
                           item-title="name"
                           item-value="value"
                           :disabled="loading"
@@ -39,11 +41,10 @@
                 />
             </div>
             <li class="nav-link" :key="idx" v-for="(recentDateRange, idx) in recentMonthDateRanges">
-                <a class="d-flex align-center cursor-pointer my-1"
-                   :class="{ 'router-link-active router-link-exact-active': recentDateRangeIndex === idx, 'disabled': loading }"
-                   @click="changeDateFilter(recentDateRange)">
+                <button type="button" class="my-1" :aria-pressed="recentDateRangeIndex === idx"
+                        :disabled="loading" @click="changeDateFilter(recentDateRange)">
                     <span class="nav-item-title text-truncate">{{ recentDateRange.displayName }}</span>
-                </a>
+                </button>
             </li>
         </template>
 

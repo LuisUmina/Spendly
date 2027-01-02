@@ -1,7 +1,10 @@
 <template>
     <div class="layout-wrapper layout-nav-type-vertical"
-         :class="{ 'layout-overlay-nav': lgAndDown }">
-        <div class="layout-vertical-nav" :class="{'visible': showVerticalOverlayMenu, 'overlay-nav': lgAndDown}"
+         :class="{ 'layout-overlay-nav': mdAndDown }">
+        <div ref="verticalNav" class="layout-vertical-nav" :class="{ 'visible': overlayMenuOpen, 'overlay-nav': mdAndDown }"
+             :id="verticalNavId" :role="overlayMenuOpen ? 'dialog' : undefined" :aria-modal="overlayMenuOpen || undefined"
+             :aria-label="overlayMenuOpen ? tt('Open Menu') : undefined" tabindex="-1"
+             @keydown.esc.stop="closeVerticalMenu" @keydown.tab="keepFocusInVerticalMenu"
              v-if="!noNavbar">
             <div class="nav-header">
                 <router-link to="/" class="app-logo d-flex align-center gap-x-3">
@@ -10,19 +13,21 @@
                     </div>
                     <h1 class="app-title">{{ tt('global.app.title') }}</h1>
                 </router-link>
+                <v-btn v-if="overlayMenuOpen" class="ms-auto" variant="text" color="default"
+                       :aria-label="tt('Close')" :icon="mdiClose" @click="closeVerticalMenu" />
             </div>
             <ul class="nav-items" :class="navItemsClass">
                 <slot name="nav-items" />
             </ul>
         </div>
 
-        <div :class="{ 'layout-content-wrapper': !noNavbar }">
+        <div :class="{ 'layout-content-wrapper': !noNavbar }" :inert="overlayMenuOpen">
             <div class="layout-navbar">
                 <div class="navbar-content-container">
                     <div class="navbar-content d-flex h-100 align-center">
-                        <v-btn class="ms-n2 d-lg-none" color="default" variant="text"
-                               :aria-label="tt('Open Menu')"
-                               :icon="true" @click="showVerticalOverlayMenu = true" v-if="!noNavbar">
+                        <v-btn ref="verticalMenuTrigger" class="ms-n2 d-lg-none" color="default" variant="text"
+                               :aria-label="tt('Open Menu')" :aria-controls="verticalNavId" :aria-expanded="overlayMenuOpen"
+                               :icon="true" @click="openVerticalMenu" v-if="!noNavbar">
                             <v-icon :icon="mdiMenu" size="24" />
                         </v-btn>
                         <div class="app-logo d-flex align-center gap-x-3 me-3" v-if="noNavbar">
@@ -162,7 +167,7 @@
             </div>
         </div>
 
-        <div class="layout-overlay" :class="{ 'visible': showVerticalOverlayMenu }" @click="showVerticalOverlayMenu = false"></div>
+        <div class="layout-overlay" :class="{ 'visible': overlayMenuOpen }" @click="closeVerticalMenu"></div>
 
         <v-overlay class="justify-center align-center" :persistent="true" v-model="showLoading">
             <v-progress-circular indeterminate></v-progress-circular>
@@ -179,7 +184,8 @@
 import AboutDialog from '@/views/desktop/common/dialogs/AboutDialog.vue';
 import SnackBar from '@/components/desktop/SnackBar.vue';
 
-import { ref, computed, useTemplateRef } from 'vue';
+import { ref, computed, nextTick, useId, useTemplateRef, watch } from 'vue';
+import type { VBtn } from 'vuetify/components/VBtn';
 
 import { useDisplay, useTheme } from 'vuetify';
 import { useRoute, useRouter } from 'vue-router';
@@ -198,6 +204,7 @@ import { getSystemTheme, setExpenseAndIncomeAmountColor } from '@/lib/ui/common.
 
 import {
     mdiMenu,
+    mdiClose,
     mdiHome,
     mdiHomeOutline,
     mdiListBox,
@@ -227,7 +234,7 @@ defineProps<{
 
 type SnackBarType = InstanceType<typeof SnackBar>;
 
-const { lgAndDown } = useDisplay();
+const { mdAndDown } = useDisplay();
 const theme = useTheme();
 const route = useRoute();
 const router = useRouter();
@@ -240,9 +247,18 @@ const userStore = useUserStore();
 const desktopPageStore = useDesktopPageStore();
 
 const snackbar = useTemplateRef<SnackBarType>('snackbar');
+const verticalNav = useTemplateRef<HTMLElement>('verticalNav');
+const verticalMenuTrigger = useTemplateRef<InstanceType<typeof VBtn>>('verticalMenuTrigger');
+const verticalNavId = useId();
 
 const logouting = ref<boolean>(false);
 const showVerticalOverlayMenu = ref<boolean>(false);
+const overlayMenuOpen = computed<boolean>(() => mdAndDown.value && showVerticalOverlayMenu.value);
+watch(mdAndDown, (narrow) => {
+    if (!narrow) {
+        showVerticalOverlayMenu.value = false;
+    }
+});
 const showLoading = ref<boolean>(false);
 const showMobileQrCode = ref<boolean>(false);
 const showAboutDialog = ref<boolean>(false);
@@ -275,6 +291,43 @@ const isEnableApplicationLock = computed<boolean>(() => settingsStore.appSetting
 
 function isTopNavigationActive(path: string): boolean {
     return route.path === path;
+}
+
+async function openVerticalMenu(): Promise<void> {
+    showVerticalOverlayMenu.value = true;
+    await nextTick();
+    verticalNav.value?.focus();
+}
+
+async function closeVerticalMenu(): Promise<void> {
+    if (!overlayMenuOpen.value) {
+        return;
+    }
+
+    showVerticalOverlayMenu.value = false;
+    await nextTick();
+    verticalMenuTrigger.value?.$el.focus();
+}
+
+function keepFocusInVerticalMenu(event: KeyboardEvent): void {
+    const drawer = verticalNav.value;
+    if (!overlayMenuOpen.value || !drawer) {
+        return;
+    }
+
+    const targets = Array.from(drawer.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [tabindex]'))
+        .filter(element => element.tabIndex >= 0 && !element.matches(':disabled, [aria-disabled="true"]')
+            && element.getClientRects().length > 0 && getComputedStyle(element).visibility === 'visible');
+    const first = targets[0];
+    const last = targets.at(-1);
+
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === drawer)) {
+        event.preventDefault();
+        last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+    }
 }
 
 function lock(): void {
