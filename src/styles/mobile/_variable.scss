@@ -5,37 +5,123 @@
     --f7-toolbar-inner-padding-right: 8px;
     --f7-fab-size: 44px;
     --f7-fab-extended-size: 44px;
-    --f7-fab-bg-color: var(--f7-glass-bg-color);
-    --f7-fab-pressed-bg-color: var(--f7-glass-bg-color);
-    --f7-fab-text-color: var(--f7-theme-color);
     --f7-fab-extended-text-font-size: var(--f7-navbar-font-size);
     --f7-fab-extended-text-font-weight: inherit;
     --f7-fab-extended-text-transform: inherit;
-    --f7-glass-shadow-fab: var(--f7-glass-shadow);
     --f7-color-gray: #8e8e93;
     --f7-color-gray-rgb: 142, 142, 147;
     --f7-color-gray-shade: #79797f;
     --f7-color-gray-tint: #a3a3a7;
     --f7-notification-title-text-transform: unset;
-
-    --ebk-icon-default-color: #000;
-    --ebk-primary-color: 198, 126, 72;
-    --ebk-transaction-tag-chip-bg-color: rgba(0, 0, 0, 0.04);
 }
 
-:root.dark {
-    --f7-fab-bg-color: var(--f7-glass-bg-color);
-    --f7-fab-pressed-bg-color: var(--f7-glass-bg-color);
-    --f7-fab-text-color: var(--f7-theme-color);
-    --f7-glass-shadow-fab: var(--f7-glass-shadow);
+:root.ios {
+    --f7-font-family: var(--brand-font-family-sans);
+    --f7-text-color: var(--brand-color-text-primary);
+    --f7-page-bg-color: var(--brand-color-bg-canvas);
+    --f7-bars-bg-color: var(--brand-color-surface-default);
+    --f7-bars-text-color: var(--brand-color-text-primary);
+    --f7-bars-border-color: var(--brand-color-border-subtle);
+    --f7-bars-translucent-opacity: 1;
+    --f7-bars-translucent-blur: 0px;
+    --f7-navbar-subtitle-text-color: var(--brand-color-text-tertiary);
+    --f7-glass-bg-color: var(--brand-color-surface-raised);
+    --f7-glass-shadow: var(--brand-shadow-card);
+    --f7-tabbar-link-inactive-color: var(--brand-color-text-secondary);
+    --f7-tabbar-link-active-color: var(--brand-color-accent-on-primary-container);
+    --f7-tabbar-link-highlight-bg-color: var(--brand-color-surface-raised);
+    --f7-tabbar-link-highlight-active-bg-color: var(--brand-color-accent-primary-container);
 
-    --ebk-icon-default-color: #fff;
-    --ebk-transaction-tag-chip-bg-color: rgba(255, 255, 255, 0.04);
+    --f7-list-strong-bg-color: var(--brand-color-surface-default);
+    --f7-list-inset-border-radius: var(--brand-component-card-radius);
+    --f7-list-item-border-color: var(--brand-color-border-subtle);
+    --f7-list-group-title-bg-color: var(--brand-color-surface-container);
+    --f7-list-group-title-text-color: var(--brand-color-text-secondary);
+    --f7-list-group-title-border-color: var(--brand-color-border-subtle);
+    --f7-list-item-after-text-color: var(--brand-color-text-tertiary);
+    --f7-list-item-text-text-color: var(--brand-color-text-secondary);
+    --f7-list-item-footer-text-color: var(--brand-color-text-tertiary);
+    --f7-list-chevron-icon-color: var(--brand-color-border-control);
+    --f7-list-link-pressed-bg-color: var(--brand-color-surface-raised);
+
+    --f7-card-bg-color: var(--brand-color-surface-default);
+    --f7-card-border-radius: var(--brand-component-card-radius);
+    --f7-card-margin-horizontal: var(--brand-layout-gutter-mobile);
+    --f7-card-header-border-color: var(--brand-color-border-subtle);
+    --f7-card-footer-border-color: var(--brand-color-border-subtle);
+    --f7-card-footer-text-color: var(--brand-color-text-tertiary);
+    --f7-card-box-shadow: var(--brand-shadow-card);
+    --f7-fab-border-radius: var(--brand-component-floating-action-radius);
+    --f7-block-strong-bg-color: var(--brand-color-surface-default);
+    --f7-block-strong-text-color: var(--brand-color-text-primary);
+    --f7-block-title-text-color: var(--brand-color-text-secondary);
+    --f7-block-header-text-color: var(--brand-color-text-tertiary);
+    --f7-block-footer-text-color: var(--brand-color-text-tertiary);
+
+    --f7-button-border-radius: var(--brand-component-button-radius);
+    --f7-button-outline-border-width: var(--brand-component-input-border-width);
+    --f7-button-small-outline-border-width: var(--brand-component-input-border-width);
+    --f7-button-outline-border-color: var(--brand-color-border-control);
+    --f7-segmented-strong-bg-color: var(--brand-color-surface-raised);
+    --f7-segmented-strong-button-text-color: var(--brand-color-text-secondary);
+    --f7-segmented-strong-button-active-text-color: var(--ebk-selected-text);
+    --f7-segmented-strong-button-active-bg-color: var(--ebk-selected-surface);
+    --f7-segmented-strong-button-active-box-shadow: inset 0 0 0 var(--brand-component-input-border-width) var(--ebk-selected-border);
+    --f7-chip-border-radius: var(--brand-component-chip-radius);
+    --f7-chip-bg-color: var(--brand-color-surface-raised);
+    --f7-chip-text-color: var(--brand-color-text-secondary);
+
+    --f7-input-text-color: var(--brand-color-text-primary);
+    --f7-input-placeholder-color: var(--brand-color-text-tertiary);
+    --f7-input-info-text-color: var(--brand-color-text-tertiary);
+    --f7-input-clear-button-color: var(--brand-color-text-tertiary);
+    --f7-input-error-text-color: var(--brand-color-feedback-error);
+    --f7-input-outline-border-color: var(--brand-color-border-control);
+    --f7-input-outline-focused-border-color: var(--brand-color-border-focus);
+    --f7-input-outline-border-radius: var(--brand-component-input-radius);
+    --f7-searchbar-input-bg-color: var(--brand-color-surface-raised);
+    --f7-searchbar-input-text-color: var(--brand-color-text-primary);
+    --f7-searchbar-placeholder-color: var(--brand-color-text-tertiary);
+    --f7-searchbar-search-icon-color: var(--brand-color-text-tertiary);
+    --f7-searchbar-input-border-color: var(--brand-color-border-control);
+    --f7-searchbar-input-border-radius: var(--brand-component-search-radius);
+    --f7-searchbar-in-page-content-input-border-radius: var(--brand-component-search-radius);
+
+    --f7-dialog-bg-color: var(--brand-color-surface-default);
+    --f7-dialog-text-color: var(--brand-color-text-primary);
+    --f7-dialog-border-radius: var(--brand-component-card-radius);
+    --f7-dialog-input-bg-color: var(--brand-color-surface-raised);
+    --f7-dialog-input-border-color: var(--brand-color-border-control);
+    --f7-dialog-input-placeholder-color: var(--brand-color-text-tertiary);
+    --f7-sheet-bg-color: var(--brand-color-surface-default);
+    --f7-actions-label-text-color: var(--brand-color-text-tertiary);
+    --f7-notification-title-color: var(--brand-color-text-primary);
+    --f7-notification-text-color: var(--brand-color-text-primary);
+    --f7-notification-title-right-color: var(--brand-color-text-tertiary);
+    --skeleton-color: var(--brand-color-surface-highest);
+
+    --ebk-icon-default-color: var(--brand-color-text-primary);
+    --ebk-transaction-tag-chip-bg-color: var(--brand-color-surface-raised);
+    --ebk-selected-surface: var(--brand-color-accent-primary-container);
+    --ebk-selected-text: var(--brand-color-accent-on-primary-container);
+    --ebk-selected-border: transparent;
+    color-scheme: light;
+}
+
+:root.ios.dark {
+    --ebk-selected-surface: var(--brand-color-surface-highest);
+    --ebk-selected-text: var(--brand-color-text-primary);
+    --ebk-selected-border: var(--brand-color-border-focus);
+    color-scheme: dark;
 }
 
 .ios .dark,
 .ios.dark {
     --f7-list-item-header-text-color: inherit !important;
+}
+
+.ios .color-red {
+    --f7-ios-primary: var(--brand-color-feedback-error);
 }
 
 .pin-codes-input {

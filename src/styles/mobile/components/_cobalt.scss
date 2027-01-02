@@ -1,0 +1,143 @@
+.ios {
+    .navbar-bg::before,
+    .toolbar-bottom:not(.main-tabbar, .login-page-fixed-bottom) {
+        background: var(--f7-bars-bg-color);
+        mask-image: none;
+    }
+
+    .toolbar-bottom:not(.main-tabbar, .login-page-fixed-bottom) {
+        border-block-start: var(--brand-component-card-border-width) solid var(--brand-color-border-subtle);
+    }
+
+    .navbar .title {
+        font-weight: var(--brand-type-screen-title-weight);
+        letter-spacing: var(--brand-type-screen-title-tracking);
+    }
+
+    .navbar-inner .link:has(> i.icon) {
+        color: var(--brand-color-text-primary);
+    }
+
+    .main-tabbar.tabbar-icons > .toolbar-inner {
+        width: auto;
+        left: calc(var(--brand-space-2) + var(--f7-safe-area-outer-left));
+        right: calc(var(--brand-space-2) + var(--f7-safe-area-outer-right));
+        padding-inline: var(--brand-space-1);
+        border-radius: var(--brand-component-mobile-navigation-radius);
+        background: var(--brand-color-surface-default);
+        box-shadow: var(--brand-shadow-navigation);
+
+        > .link {
+            min-width: 0;
+            min-height: var(--brand-component-mobile-navigation-target-height);
+            border-radius: var(--brand-radius-md);
+        }
+
+        .tabbar-label {
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    .main-tabbar #homepage-add-button > .icon {
+        display: grid;
+        place-items: center;
+        width: var(--brand-component-mobile-navigation-target-height);
+        height: var(--brand-component-mobile-navigation-target-height);
+        border-radius: var(--brand-component-floating-action-radius);
+        background: var(--brand-color-accent-primary);
+        color: var(--brand-color-accent-on-primary);
+        font-size: var(--brand-component-icon-regular);
+        line-height: 1;
+    }
+
+    .fab#quick-save-button {
+        --f7-fab-bg-color: var(--brand-color-accent-primary);
+        --f7-fab-pressed-bg-color: var(--brand-color-accent-primary);
+        --f7-fab-text-color: var(--brand-color-accent-on-primary);
+        --f7-glass-shadow-fab: var(--brand-shadow-floating-action);
+
+        > a:focus-visible {
+            outline-color: var(--brand-color-accent-on-primary);
+        }
+    }
+
+    .button-fill.color-red,
+    .button-fill-ios.color-red {
+        --f7-button-fill-text-color: var(--brand-color-feedback-on-error);
+        --f7-button-fill-pressed-bg-color: var(--brand-color-feedback-error);
+    }
+
+    .button-fill:not([class*='color-']),
+    .button-fill-ios:not([class*='color-']) {
+        --f7-button-fill-text-color: var(--brand-color-accent-on-primary);
+        --f7-button-fill-pressed-bg-color: var(--brand-color-accent-primary);
+
+        &:focus-visible {
+            outline-color: var(--brand-color-accent-on-primary);
+        }
+    }
+
+    .searchbar input[type='search'] {
+        border-width: var(--brand-component-input-border-width);
+    }
+
+    .item-input-outline .item-input-wrap {
+        background: var(--brand-color-surface-raised);
+        border-radius: var(--brand-component-input-radius);
+    }
+
+    .card-header-content {
+        opacity: 1;
+    }
+
+    .item-after,
+    .home-summary-card,
+    .account-overview-card {
+        font-variant-numeric: tabular-nums;
+    }
+
+    :is(.home-summary-card, .account-overview-card) {
+        --f7-card-border-radius: var(--brand-component-mobile-summary-radius);
+        --f7-card-header-padding-horizontal: var(--brand-component-card-padding);
+        --f7-card-header-padding-vertical: var(--brand-component-card-padding);
+    }
+
+    .month-expense,
+    .net-assets {
+        font-size: calc(var(--brand-type-mobile-total-size) + var(--f7-font-size) - var(--brand-type-body-size));
+        font-weight: var(--brand-type-mobile-total-weight);
+        line-height: var(--brand-type-mobile-total-line-height);
+        letter-spacing: var(--brand-type-mobile-total-tracking);
+        overflow-wrap: anywhere;
+    }
+
+    .account-overview-card .account-overview-visibility {
+        color: inherit;
+    }
+
+    .home-summary-card .card-header {
+        padding-block: calc((var(--ebk-summary-extra-height, 0px) + 2 * var(--brand-component-card-padding)) / 2);
+    }
+}
+
+.ios.dark {
+    .card:not(.card-expandable),
+    .list.inset.list-strong > ul,
+    .main-tabbar.tabbar-icons > .toolbar-inner {
+        box-shadow: inset 0 0 0 var(--brand-component-card-border-width) var(--brand-color-border-subtle);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root.ios {
+        // A nonzero duration lets Framework7 finish its transitions via end events.
+        --f7-page-transition-duration: 1ms;
+        --f7-page-swipeback-transition-duration: 1ms;
+    }
+
+    .ios :is(.popup, .sheet-modal, .popover, .dialog, .actions-modal, .segmented-highlight) {
+        transition-duration: 1ms;
+    }
+}

@@ -6,11 +6,6 @@
     padding-bottom: 8px;
 }
 
-.ios .navbar-bg::before {
-    /** the original "--f7-navbar-height" is 76px, but ezBookkkeeping changed "--f7-navbar-height", so the gradient should be adjusted accordingly **/
-    mask-image: linear-gradient(to bottom, black calc(50% + min(calc(var(--f7-navbar-height) - (76px - var(--f7-safe-area-top, 0px))), var(--f7-safe-area-top, 0px))), transparent 100%);
-}
-
 .ios .subnavbar {
     padding-top: calc(var(--f7-typography-margin) / 2);
 }
@@ -84,7 +79,7 @@ html[dir="rtl"] .progressbar {
         > .item-content {
             > .item-inner {
                 &:before {
-                    --f7-list-chevron-icon-color: rgba(0, 0, 0, 0.3);
+                    --f7-list-chevron-icon-color: var(--brand-color-border-control);
                     font-family: 'Framework7 Icons';
                     transform: scaleX(0.6) scaleY(0.9);
                 }
@@ -206,13 +201,9 @@ html[dir="rtl"] :not(.no-chevron) {
 }
 
 .list .item-content .list-item-showing {
-    color: rgba(0, 0, 0, 0.2);
+    color: var(--brand-color-text-tertiary);
     font-size: 16px;
     font-weight: bold;
-}
-
-.dark .list .item-content .list-item-showing {
-    color: rgba(255, 255, 255, 0.2);
 }
 
 .accordion-item.list-item-checked > .item-link > .item-content .item-title {

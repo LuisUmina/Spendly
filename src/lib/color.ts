@@ -8,9 +8,7 @@ import {
     DEFAULT_ICON_COLOR,
     DEFAULT_ACCOUNT_COLOR,
     DEFAULT_CATEGORY_COLOR,
-    DEFAULT_COLOR_STYLE_VARIABLE,
-    DEFAULT_MOBILE_OVERVIEW_WIDGET_LIGHT_BACKGROUND_COLOR,
-    DEFAULT_MOBILE_OVERVIEW_WIDGET_DARK_BACKGROUND_COLOR
+    DEFAULT_COLOR_STYLE_VARIABLE
 } from '@/consts/color.ts';
 
 export function getColorsInRows(allColorValues: ColorValue[], itemPerRow: number): ColorInfo[][] {
@@ -70,9 +68,10 @@ export function getContrastTextColor(backgroundColor: ColorValue): ColorValue {
 export function getContrastIconColor(backgroundColor: ColorValue): ColorValue {
     const normalizedColor = backgroundColor.replace(/^#/, '');
 
-    if (!/^[0-9a-fA-F]{6}$/.test(normalizedColor) || normalizedColor.toLowerCase() === DEFAULT_MOBILE_OVERVIEW_WIDGET_LIGHT_BACKGROUND_COLOR) {
+    // Saved widgets can still have the former default colors.
+    if (!/^[0-9a-fA-F]{6}$/.test(normalizedColor) || normalizedColor.toLowerCase() === 'ffcc00') {
         return 'c67e48';
-    } else if (normalizedColor.toLowerCase() === DEFAULT_MOBILE_OVERVIEW_WIDGET_DARK_BACKGROUND_COLOR) {
+    } else if (normalizedColor.toLowerCase() === 'c67e48') {
         return 'ffffff99';
     }
 

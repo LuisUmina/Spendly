@@ -3,31 +3,16 @@
     height: 76px;
     display: block;
     margin: 0 auto;
-    border-radius: 12px;
-    box-shadow: 0 12px 28px rgba(var(--ebk-primary-color), 0.2);
+    border-radius: var(--brand-radius-sm);
+    box-shadow: var(--brand-shadow-card);
 }
 
 .login-page {
-    --ebk-login-page-background-color: #fff;
-    --f7-login-screen-content-bg-color:
-        radial-gradient(circle 110px at calc(100% - 18px) -18px, rgba(var(--ebk-primary-color), 0.08) 0 104px, transparent 110px),
-        radial-gradient(circle 85px at 9px calc(100% + 11px), rgba(var(--ebk-primary-color), 0.05) 0 80px, transparent 85px),
-        radial-gradient(circle at 50% 16%, rgba(var(--ebk-primary-color), 0.06) 0, rgba(var(--ebk-primary-color), 0.02) 180px, transparent 360px),
-        var(--ebk-login-page-background-color);
+    --f7-login-screen-content-bg-color: var(--brand-color-bg-canvas);
 
     > .page-content {
         background: transparent;
     }
-}
-
-.dark .login-page,
-.dark.login-page {
-    --ebk-login-page-background-color: #000;
-    --f7-login-screen-content-bg-color:
-        radial-gradient(circle 110px at calc(100% - 18px) -18px, rgba(var(--ebk-primary-color), 0.12) 0 104px, transparent 110px),
-        radial-gradient(circle 85px at 9px calc(100% + 11px), rgba(var(--ebk-primary-color), 0.08) 0 80px, transparent 85px),
-        radial-gradient(circle at 50% 16%, rgba(var(--ebk-primary-color), 0.16) 0, rgba(var(--ebk-primary-color), 0.06) 180px, transparent 360px),
-        var(--ebk-login-page-background-color);
 }
 
 .login-page-tile {
@@ -37,26 +22,21 @@
 }
 
 .login-page-form {
-    --f7-list-item-min-height: 40px;
-    width: calc(100% - 32px);
+    --f7-list-item-min-height: var(--brand-component-input-height);
+    width: calc(100% - 2 * var(--brand-layout-gutter-mobile));
     margin-inline: auto;
 
     > ul {
         overflow: hidden;
-        border: 1px solid rgba(var(--ebk-primary-color), 0.18);
-        border-radius: 16px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-        transition: border-color 160ms ease, box-shadow 160ms ease;
+        border: var(--brand-component-card-border-width) solid var(--brand-color-border-subtle);
+        border-radius: var(--brand-component-card-radius);
+        background: var(--brand-color-surface-default);
+        box-shadow: var(--brand-shadow-card);
     }
 
     > ul::before,
     > ul::after {
         display: none;
-    }
-
-    > ul:focus-within {
-        border-color: rgba(var(--ebk-primary-color), 0.55);
-        box-shadow: 0 0 0 3px rgba(var(--ebk-primary-color), 0.1), 0 8px 24px rgba(0, 0, 0, 0.07);
     }
 
     .login-page-utilities > .item-content > .item-inner {
@@ -86,31 +66,27 @@
     .login-page-primary-action > .list-button,
     .login-page-secondary-action > .list-button {
         box-sizing: border-box;
-        min-height: var(--f7-list-item-min-height);
+        min-height: var(--brand-component-button-height);
         padding-block: 8px;
         line-height: 1.25;
         white-space: normal;
         text-wrap: balance;
-        border-radius: 14px;
+        border-radius: var(--brand-component-button-radius);
         font-weight: 600;
-        transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
     }
 
     .login-page-primary-action > .list-button {
-        background: var(--f7-theme-color);
-        color: #fff;
-        box-shadow: 0 8px 20px rgba(var(--ebk-primary-color), 0.22);
+        background: var(--brand-color-accent-primary);
+        color: var(--brand-color-accent-on-primary);
+
+        &:focus-visible {
+            outline-color: var(--brand-color-accent-on-primary);
+        }
     }
 
     .login-page-secondary-action > .list-button {
-        border: 1px solid rgba(var(--ebk-primary-color), 0.65);
-        background: rgba(var(--ebk-primary-color), 0.04);
-    }
-
-    .login-page-primary-action > .list-button:focus-visible,
-    .login-page-secondary-action > .list-button:focus-visible {
-        outline: 3px solid rgba(var(--ebk-primary-color), 0.18);
-        outline-offset: 2px;
+        border: var(--brand-component-input-border-width) solid var(--brand-color-border-control);
+        background: var(--brand-color-surface-raised);
     }
 }
 

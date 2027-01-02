@@ -20,7 +20,7 @@
                      href="/transaction/add"
                      :aria-label="tt('Add Transaction')"
                      @taphold="openTransactionTemplatePopover">
-                <f7-icon f7="plus_square" class="ebk-tarbar-big-icon"></f7-icon>
+                <f7-icon f7="plus"></f7-icon>
             </f7-link>
             <f7-link class="link" href="/statistic/transaction">
                 <f7-icon f7="chart_pie"></f7-icon>
@@ -343,37 +343,16 @@ init();
 </script>
 
 <style>
-.home-summary-card {
-    background-color: var(--f7-color-yellow);
-}
-
 .home-summary-card .home-summary-month {
     font-size: 1.3em;
 }
 
-.home-summary-card .month-expense {
-    font-size: 1.5em;
-}
-
-.home-summary-card .home-summary-misc {
-    opacity: 0.6;
-}
-
 .home-summary-misc > span {
-    margin-inline-end: 4px;
+    margin-inline-end: var(--brand-space-1);
 }
 
 .home-summary-misc > span:last-child {
     margin-inline-end: 0;
-}
-
-.dark .home-summary-card {
-    background-color: var(--f7-theme-color);
-}
-
-.dark .home-summary-card a {
-    color: var(--f7-text-color);
-    opacity: 0.6;
 }
 
 .overview-transaction-list .item-title > div {
@@ -411,11 +390,12 @@ init();
     margin-top: var(--ebk-icon-text-margin);
 }
 
-.tabbar.main-tabbar .link i.ebk-tarbar-big-icon {
-    font-size: var(--ebk-big-icon-button-size);
-    width: var(--ebk-big-icon-button-size);
-    height: var(--ebk-big-icon-button-size);
-    line-height: var(--ebk-big-icon-button-size);
+@media (max-width: 360px) {
+    .tabbar.main-tabbar .link .tabbar-label {
+        line-height: 1.1;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
 }
 
 .template-popover-menu .popover-inner {
