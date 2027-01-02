@@ -1574,6 +1574,30 @@ init();
     font-weight: normal;
 }
 
+@media (max-width: 360px) {
+    .list.transaction-amount-list .item-title {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        white-space: normal;
+    }
+
+    .list.transaction-amount-list .transaction-amount-statistics {
+        grid-column: 1;
+        overflow: visible;
+    }
+
+    .list.transaction-amount-list .transaction-amount-statistics > span {
+        display: inline-block;
+        margin-inline: 0 var(--brand-space-2);
+    }
+
+    .list.transaction-amount-list .combination-list-chevron-icon {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+}
+
 .list.transaction-info-list li.transaction-info .item-media + .item-inner {
     margin-inline-start: 0;
 }

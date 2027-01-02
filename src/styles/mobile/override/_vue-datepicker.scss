@@ -1,23 +1,27 @@
 /** Replacing the default style of @vuepic/vue-datepicker **/
-.dp--theme-light {
-    --dp-primary-color: #c67e48;
-    --dp-background-color: inherit;
-    --dp-border-color: #aaa;
-    --dp-menu-border-color: #aaa;
+.dp--theme-light,
+.dp--theme-dark {
+    --dp-primary-color: var(--brand-color-accent-primary);
+    --dp-primary-text-color: var(--brand-color-accent-on-primary);
+    --dp-background-color: var(--brand-color-surface-default);
+    --dp-text-color: var(--brand-color-text-primary);
+    --dp-hover-color: var(--brand-color-surface-raised);
+    --dp-hover-text-color: var(--brand-color-text-primary);
+    --dp-icon-color: var(--brand-color-text-tertiary);
+    --dp-border-color: var(--brand-color-border-control);
+    --dp-menu-border-color: var(--brand-color-border-subtle);
+    --dp-border-color-focus: var(--brand-color-border-focus);
 
     .dp--overlay {
-        --dp-background-color: #e1e1e2;
+        --dp-background-color: var(--brand-color-surface-raised);
     }
 }
 
-.dp--theme-dark {
-    --dp-primary-color: #c67e48;
-    --dp-background-color: inherit;
-    --dp-border-color: #555;
-    --dp-menu-border-color: #555;
-
-    .dp--overlay {
-        --dp-background-color: #1f1f1f;
+@media (prefers-reduced-motion: reduce) {
+    .dp--theme-light,
+    .dp--theme-dark {
+        --dp-animation-duration: var(--brand-motion-duration-selection);
+        --dp-transition-timing-general: var(--brand-motion-duration-selection);
     }
 }
 

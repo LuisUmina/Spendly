@@ -216,7 +216,7 @@ components:
 
 Solara C v2 uses Material 3 tonal surfaces and reserves cobalt for primary actions, focus, selection, and the balance summary. Neutral surfaces leave room for the amounts and labels that people scan when reviewing their finances.
 
-The [approved interactive guide](docs/solara/solara-c-v2-cobalt.html) takes precedence if anything conflicts. This document specifies the approved migration target. The [token source](docs/solara/design-tokens.cobalt.json) generates the shared CSS and TypeScript. The desktop Vuetify theme uses these tokens. The Framework7 styles are tracked separately in LUI-16.
+The [approved interactive guide](docs/solara/solara-c-v2-cobalt.html) takes precedence if anything conflicts. This document specifies the approved migration target. The [token source](docs/solara/design-tokens.cobalt.json) generates the shared CSS and TypeScript used by the desktop Vuetify and mobile Framework7 themes.
 
 **Key Characteristics:**
 

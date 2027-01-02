@@ -87,6 +87,7 @@ import AIImageRecognitionSheet from '@/components/mobile/AIImageRecognitionSheet
 
 import TextareaAutoSize from '@/directives/mobile/textareaAutoSize.ts';
 
+import '@/styles/brand/tokens.generated.css';
 import '@/styles/mobile/index.scss';
 import '@/styles/mobile/font-size-default.scss';
 import '@/styles/mobile/font-size-small.scss';

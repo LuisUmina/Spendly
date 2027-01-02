@@ -59,34 +59,29 @@ const props = defineProps<{
 const environmentsStore = useEnvironmentsStore();
 
 const isDarkMode = computed<boolean>(() => environmentsStore.framework7DarkMode || false);
-const backgroundColor = computed<ColorValue>(() => isDarkMode.value ?
-    props.darkBackgroundColor ?? DEFAULT_MOBILE_OVERVIEW_WIDGET_DARK_BACKGROUND_COLOR :
-    props.lightBackgroundColor ?? DEFAULT_MOBILE_OVERVIEW_WIDGET_LIGHT_BACKGROUND_COLOR);
-const foregroundColor = computed<ColorValue>(() => getContrastTextColor(backgroundColor.value));
-const iconColor = computed<ColorValue>(() => getContrastIconColor(backgroundColor.value));
+const defaultBackgroundColor = computed<ColorValue>(() => isDarkMode.value ?
+    DEFAULT_MOBILE_OVERVIEW_WIDGET_DARK_BACKGROUND_COLOR : DEFAULT_MOBILE_OVERVIEW_WIDGET_LIGHT_BACKGROUND_COLOR);
+const backgroundColor = computed<ColorValue>(() => (isDarkMode.value ? props.darkBackgroundColor : props.lightBackgroundColor) ?? defaultBackgroundColor.value);
+const usesThemeColor = computed<boolean>(() => backgroundColor.value === defaultBackgroundColor.value);
+const foregroundColor = computed<string>(() => usesThemeColor.value ?
+    'var(--brand-color-accent-on-primary-container)' : `#${getContrastTextColor(backgroundColor.value)}`);
 
 const cardStyle = computed<Record<string, string>>(() => ({
-    'background-color': getDisplayColor(backgroundColor.value),
-    'color': getDisplayColor(foregroundColor.value)
+    'background-color': usesThemeColor.value ? 'var(--brand-color-accent-primary-container)' : getDisplayColor(backgroundColor.value),
+    'color': foregroundColor.value
 }));
 
 const cardHeaderStyle = computed<Record<string, string>>(() => {
     const finalStyle: Record<string, string> = {
-        color: getDisplayColor(foregroundColor.value)
+        color: foregroundColor.value
     };
 
-    if (props.height === 1) {
-        finalStyle['padding-top'] = '10px';
-    } else if (props.height === 2) {
-        finalStyle['padding-top'] = '60px';
-    } else {
-        finalStyle['padding-top'] = '120px';
-    }
+    finalStyle['--ebk-summary-extra-height'] = `${(props.height === 1 ? 0 : props.height === 2 ? 40 : 100)}px`;
 
     return finalStyle;
 });
 const iconStyle = computed<Record<string, string>>(() => ({
-    color: getDisplayColor(iconColor.value),
+    color: usesThemeColor.value ? 'inherit' : getDisplayColor(getContrastIconColor(backgroundColor.value)),
     opacity: '1'
 }));
 

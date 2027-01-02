@@ -8,7 +8,7 @@
             <p class="no-margin">
                 <span class="net-assets" v-if="loading">0.00 USD</span>
                 <span class="net-assets" v-else-if="!loading">{{ netAssets }}</span>
-                <f7-link class="display-inline-flex margin-inline-start-half"
+                <f7-link class="display-inline-flex margin-inline-start-half account-overview-visibility"
                          :aria-label="showAccountBalance ? tt('Hide Account Balance') : tt('Show Account Balance')"
                          @click="showAccountBalance = !showAccountBalance"
                          v-if="scene === 'accountList'">
@@ -67,23 +67,25 @@ const {
 const environmentsStore = useEnvironmentsStore();
 
 const isDarkMode = computed<boolean>(() => environmentsStore.framework7DarkMode || false);
-const backgroundColor = computed<ColorValue>(() => isDarkMode.value ?
-    props.darkBackgroundColor ?? DEFAULT_MOBILE_OVERVIEW_WIDGET_DARK_BACKGROUND_COLOR :
-    props.lightBackgroundColor ?? DEFAULT_MOBILE_OVERVIEW_WIDGET_LIGHT_BACKGROUND_COLOR);
-const foregroundColor = computed<ColorValue>(() => getContrastTextColor(backgroundColor.value));
+const defaultBackgroundColor = computed<ColorValue>(() => isDarkMode.value ?
+    DEFAULT_MOBILE_OVERVIEW_WIDGET_DARK_BACKGROUND_COLOR : DEFAULT_MOBILE_OVERVIEW_WIDGET_LIGHT_BACKGROUND_COLOR);
+const backgroundColor = computed<ColorValue>(() => (isDarkMode.value ? props.darkBackgroundColor : props.lightBackgroundColor) ?? defaultBackgroundColor.value);
+const usesThemeColor = computed<boolean>(() => backgroundColor.value === defaultBackgroundColor.value);
+const foregroundColor = computed<string>(() => usesThemeColor.value ?
+    'var(--brand-color-accent-on-primary-container)' : `#${getContrastTextColor(backgroundColor.value)}`);
 
 const cardStyle = computed<Record<string, string>>(() => ({
-    'background-color': getDisplayColor(backgroundColor.value),
-    'color': getDisplayColor(foregroundColor.value)
+    'background-color': usesThemeColor.value ? 'var(--brand-color-accent-primary-container)' : getDisplayColor(backgroundColor.value),
+    'color': foregroundColor.value
 }));
 
 const cardHeaderStyle = computed<Record<string, string>>(() => {
     const finalStyle: Record<string, string> = {
-        color: getDisplayColor(foregroundColor.value)
+        color: foregroundColor.value
     };
 
     if (props.height === 1) {
-        finalStyle['padding-top'] = '10px';
+        finalStyle['padding-top'] = 'var(--brand-component-card-padding)';
     } else if (props.height === 2) {
         finalStyle['padding-top'] = '60px';
     } else {

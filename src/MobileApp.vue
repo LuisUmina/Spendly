@@ -22,6 +22,7 @@ import { useExchangeRatesStore } from '@/stores/exchangeRates.ts';
 
 import { APPLICATION_LOGO_PATH } from '@/consts/asset.ts';
 import { ThemeType } from '@/core/theme.ts';
+import { brandThemeTokens } from '@/themes/brand-tokens.generated.ts';
 
 import { isFunction } from '@/lib/common.ts';
 import { isProduction } from '@/lib/version.ts';
@@ -29,7 +30,7 @@ import { getTheme, isEnableSwipeBack, isEnableAnimate } from '@/lib/settings.ts'
 import { initMapProvider } from '@/lib/map/index.ts';
 import { isUserLogined, isUserUnlocked } from '@/lib/userstate.ts';
 import { updateMapCacheExpiration } from '@/lib/cache.ts';
-import { setExpenseAndIncomeAmountColor } from '@/lib/ui/common.ts';
+import { getSystemTheme, setExpenseAndIncomeAmountColor } from '@/lib/ui/common.ts';
 import { isiOSHomeScreenMode, isModalShowing, setAppFontSize } from '@/lib/ui/mobile.ts';
 
 const { tt, getCurrentLanguageInfo, setLanguage, initLocale } = useI18n();
@@ -40,25 +41,18 @@ const environmentsStore = useEnvironmentsStore();
 const userStore = useUserStore();
 const tokensStore = useTokensStore();
 const exchangeRatesStore = useExchangeRatesStore();
+const themePreference = getTheme();
+const hasExplicitTheme = themePreference === ThemeType.Light || themePreference === ThemeType.Dark;
+const initialTheme = hasExplicitTheme ? themePreference : getSystemTheme();
 
 const f7params = ref<Framework7Parameters>({
     name: 'ezBookkeeping',
     theme: 'ios',
     colors: {
-        primary: '#c67e48'
+        primary: brandThemeTokens[initialTheme].color.accent.primary
     },
     routes: routes,
-    darkMode: (() => {
-        let darkMode: boolean | string = 'auto';
-
-        if (getTheme() === ThemeType.Light) {
-            darkMode = false;
-        } else if (getTheme() === ThemeType.Dark) {
-            darkMode = true;
-        }
-
-        return darkMode;
-    })(),
+    darkMode: hasExplicitTheme ? initialTheme === ThemeType.Dark : 'auto',
     touch: {
         disableContextMenu: true,
         tapHold: true
@@ -115,24 +109,9 @@ const hasBackdrop = ref<boolean | undefined>(undefined);
 const currentNotificationContent = computed<string | null>(() => rootStore.currentNotification);
 
 function setThemeColorMeta(darkMode: boolean | undefined): void {
-    if (hasPushPopupBackdrop.value) {
-        document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#000');
-        return;
-    }
-
-    if (darkMode) {
-        if (hasBackdrop.value) {
-            document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#0b0b0b');
-        } else {
-            document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#121212');
-        }
-    } else {
-        if (hasBackdrop.value) {
-            document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#949495');
-        } else {
-            document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#f6f6f8');
-        }
-    }
+    const { bg, surface } = brandThemeTokens[darkMode ? ThemeType.Dark : ThemeType.Light].color;
+    const background = hasPushPopupBackdrop.value ? brandThemeTokens.dark.color.bg.dim : hasBackdrop.value ? surface.highest : bg.canvas;
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', background);
 }
 
 function onBackdropChanged(element: { push?: boolean, opened?: boolean }): void {
@@ -175,6 +154,7 @@ onMounted(() => {
 
         f7.on('darkModeChange', (darkMode) => {
             environmentsStore.framework7DarkMode = darkMode;
+            f7.setColorTheme(brandThemeTokens[darkMode ? ThemeType.Dark : ThemeType.Light].color.accent.primary);
             setThemeColorMeta(darkMode);
         });
     });

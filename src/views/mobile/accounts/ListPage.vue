@@ -628,29 +628,8 @@ init();
 </script>
 
 <style>
-.account-overview-card {
-    background-color: var(--f7-color-yellow);
-}
-
-.dark .account-overview-card {
-    background-color: var(--f7-theme-color);
-}
-
-.dark .account-overview-card a {
-    color: var(--f7-text-color);
-    opacity: 0.6;
-}
-
-.net-assets {
-    font-size: 1.5em;
-}
-
-.account-overview-info {
-    opacity: 0.6;
-}
-
 .account-overview-info > span {
-    margin-inline-end: 4px;
+    margin-inline-end: var(--brand-space-1);
 }
 
 .account-overview-info > span:last-child {

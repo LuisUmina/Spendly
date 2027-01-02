@@ -5,6 +5,21 @@ body {
     user-select: none;
 }
 
+:root.ios :focus-visible {
+    outline: var(--brand-component-focus-width) solid var(--brand-color-border-focus);
+    outline-offset: calc(-1 * var(--brand-component-focus-width));
+}
+
+::selection {
+    background: var(--brand-color-accent-primary-container);
+    color: var(--brand-color-accent-on-primary-container);
+}
+
+input,
+textarea {
+    caret-color: var(--brand-color-accent-primary);
+}
+
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
     -webkit-appearance: none;

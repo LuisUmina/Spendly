@@ -19,7 +19,7 @@
             .dp--calendar-row {
                 --dp-cell-size: var(--ebk-transaction-calendar-daily-amounts-height);
                 --dp-cell-padding: 1px;
-                --dp-primary-text-color: var(--f7-theme-color);
+                --dp-primary-text-color: var(--brand-color-accent-on-primary-container);
 
                 > .dp--calendar-item {
                     overflow: hidden;
@@ -45,7 +45,7 @@
                         background-color: transparent;
 
                         .transaction-calendar-daily-amounts {
-                            background-color: rgba(var(--ebk-primary-color), 0.16);
+                            background-color: var(--brand-color-accent-primary-container);
                         }
                     }
 
