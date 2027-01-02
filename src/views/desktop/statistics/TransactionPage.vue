@@ -10,8 +10,9 @@
             </div>
             <v-divider class="my-2" />
             <div class="my-2">
-                <span class="mx-3 text-body-medium">{{ tt('Chart Type') }}</span>
+                <span id="chart-type-filter-label" class="mx-3 text-body-medium">{{ tt('Chart Type') }}</span>
                 <v-select
+                    aria-labelledby="chart-type-filter-label"
                     item-title="displayName"
                     item-value="type"
                     class="mt-1"
@@ -22,6 +23,7 @@
                     v-show="!isQuerySpecialChartType"
                 />
                 <v-select
+                    aria-labelledby="chart-type-filter-label"
                     item-title="displayName"
                     item-value="type"
                     class="mt-1"
@@ -33,8 +35,9 @@
                 />
             </div>
             <div class="my-2">
-                <span class="mx-3 text-body-medium">{{ tt('Sort Order') }}</span>
+                <span id="statistics-sort-order-label" class="mx-3 text-body-medium">{{ tt('Sort Order') }}</span>
                 <v-select
+                    aria-labelledby="statistics-sort-order-label"
                     item-title="displayName"
                     item-value="type"
                     class="mt-1"
@@ -47,12 +50,11 @@
             <li class="nav-link" :key="dataType.type"
                 v-for="dataType in ChartDataType.values(undefined, true)"
                 v-show="dataType.isAvailableAnalysisType(queryAnalysisType)">
-                <a class="d-flex align-center cursor-pointer my-1"
-                   :class="{ 'router-link-active router-link-exact-active': queryChartDataType === dataType.type, 'disabled': loading }"
-                   @click="queryChartDataType = dataType.type">
+                <button type="button" class="my-1" :aria-pressed="queryChartDataType === dataType.type"
+                        :disabled="loading" @click="queryChartDataType = dataType.type">
                     <span class="nav-item-title text-truncate">{{ tt(dataType.name) }}</span>
                     <v-tooltip activator="parent" location="right">{{ tt(dataType.name) }}</v-tooltip>
-                </a>
+                </button>
             </li>
         </template>
 

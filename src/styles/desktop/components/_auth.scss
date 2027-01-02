@@ -51,6 +51,24 @@ a:focus-visible > .auth-logo {
     color: var(--brand-color-text-secondary);
 }
 
+.auth-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--brand-space-6);
+}
+
+.auth-links a,
+.auth-powered-by a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.auth-links a.disabled {
+    color: var(--brand-color-text-tertiary) !important;
+    opacity: 1 !important;
+    text-decoration: none;
+}
+
 .auth-image-background {
     overflow: hidden;
     background: var(--ebk-auth-background);

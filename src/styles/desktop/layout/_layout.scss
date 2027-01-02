@@ -67,7 +67,7 @@
     .nav-link {
         margin-block: 0.125rem;
 
-        > a {
+        > :is(a, button) {
             position: relative;
             display: flex;
             min-height: 2.2rem;
@@ -80,15 +80,30 @@
             font-weight: 500;
             line-height: var(--brand-type-body-line-height);
             text-decoration: none;
+            text-align: start;
 
-            &:hover {
+            &:hover:not(:disabled) {
                 background: var(--brand-color-surface-raised);
                 color: var(--brand-color-text-primary);
             }
         }
 
+        > button {
+            width: 100%;
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+
+            &:disabled {
+                cursor: default;
+                opacity: var(--v-disabled-opacity);
+            }
+        }
+
         > .router-link-exact-active,
-        > .router-link-exact-active:hover {
+        > .router-link-exact-active:hover,
+        > button[aria-pressed='true'],
+        > button[aria-pressed='true']:hover {
             background: var(--brand-color-accent-primary-container);
             color: var(--brand-color-accent-on-primary-container);
         }

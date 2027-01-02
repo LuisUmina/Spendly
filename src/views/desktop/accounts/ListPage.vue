@@ -31,19 +31,18 @@
                 :key="accountCategory.type"
                 v-for="accountCategory in AccountCategory.values(customAccountCategoryOrder)"
                 v-show="!hideAccountCategoriesWithoutAccounts || (allCategorizedAccountsMap[accountCategory.type] && allCategorizedAccountsMap[accountCategory.type]!.accounts.length > 0)">
-                <a class="d-flex align-center cursor-pointer"
-                   :class="{ 'router-link-active router-link-exact-active': activeAccountCategoryType === accountCategory.type, 'disabled': loading }"
-                   @click="activeAccountCategoryType = accountCategory.type">
+                <button type="button" :aria-pressed="activeAccountCategoryType === accountCategory.type"
+                        :disabled="loading" @click="activeAccountCategoryType = accountCategory.type">
                     <ItemIcon icon-type="account" :icon-id="accountCategory.defaultAccountIconId" />
-                    <div class="nav-item-title d-flex flex-column text-truncate">
+                    <span class="nav-item-title d-flex flex-column text-truncate">
                         <small class="text-truncate text-start smaller" v-if="!loading || allAccountCount > 0">{{ accountCategoryTotalBalance(accountCategory, false) }}</small>
                         <small class="text-truncate text-start smaller mb-1" v-else-if="loading && allAccountCount <= 0">
                             <v-skeleton-loader class="skeleton-no-margin"
                                                width="100px" height="16" type="text" :loading="true"></v-skeleton-loader>
                         </small>
                         <span class="text-body-medium text-truncate text-start">{{ tt(accountCategory.name) }}</span>
-                    </div>
-                </a>
+                    </span>
+                </button>
             </li>
         </template>
 

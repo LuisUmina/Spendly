@@ -75,6 +75,20 @@
         font-weight: 600;
     }
 
+    .login-page-primary-action.disabled {
+        opacity: 1 !important;
+
+        > .list-button {
+            background: var(--brand-color-surface-raised);
+            color: var(--brand-color-text-tertiary);
+        }
+    }
+
+    a.disabled {
+        color: var(--brand-color-text-tertiary);
+        opacity: 1 !important;
+    }
+
     .login-page-primary-action > .list-button {
         background: var(--brand-color-accent-primary);
         color: var(--brand-color-accent-on-primary);
