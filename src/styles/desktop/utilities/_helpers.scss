@@ -94,7 +94,7 @@
 }
 
 .dragging-item {
-    background: rgb(var(--ebk-surface-muted));
+    background: var(--ebk-surface-muted);
     opacity: 0.5;
 }
 
@@ -138,7 +138,7 @@
 }
 
 .code-container {
-    background: rgb(var(--ebk-code-background));
+    background: var(--ebk-code-background);
 }
 
 [dir='rtl'] .code-container {

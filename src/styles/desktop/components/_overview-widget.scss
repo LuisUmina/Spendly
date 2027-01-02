@@ -4,10 +4,7 @@
     min-width: 0;
     overflow: hidden;
     container: overview-widget / inline-size;
-    border: 1px solid rgba(var(--ebk-border), 0.075);
-    background:
-        radial-gradient(ellipse at 100% 0, rgba(var(--v-theme-primary), 0.045), transparent 18rem),
-        rgb(var(--v-theme-surface));
+    background: var(--brand-color-surface-default);
 
     > .v-card-item {
         flex: 0 0 auto;
@@ -16,7 +13,7 @@
     .overview-widget__header {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: var(--brand-space-2);
         min-width: 0;
         min-height: 32px;
     }
@@ -29,8 +26,9 @@
         flex: 1 1 auto;
         min-width: 0;
         overflow: hidden;
-        color: rgba(var(--v-theme-on-surface), 0.86);
-        font-weight: 600;
+        color: var(--brand-color-text-primary);
+        font-size: var(--brand-type-card-title-size);
+        font-weight: var(--brand-type-card-title-weight);
         text-overflow: ellipsis;
         white-space: nowrap;
     }
@@ -44,7 +42,7 @@
     }
 
     .overview-widget__caption {
-        color: rgba(var(--v-theme-on-surface), 0.62);
+        color: var(--brand-color-text-tertiary);
         line-height: 1.5;
     }
 
@@ -79,8 +77,8 @@
         margin-block-start: auto;
         padding-block-start: 10px;
         border-block-start: 1px solid rgba(var(--ebk-border), 0.07);
-        color: rgba(var(--v-theme-on-surface), 0.58);
-        font-size: 0.75rem;
+        color: var(--brand-color-text-tertiary);
+        font-size: var(--brand-type-metadata-size);
     }
 
     .overview-widget__detail-row {
@@ -102,7 +100,7 @@
         gap: 12px;
         min-height: 120px;
         height: 100%;
-        color: rgba(var(--v-theme-on-surface), 0.55);
+        color: var(--brand-color-text-tertiary);
 
         .v-icon {
             color: rgba(var(--v-theme-primary), 0.45);
@@ -210,7 +208,14 @@
     }
 
     .asset-summary-widget__metric--primary {
-        color: rgb(var(--v-theme-primary));
+        border-radius: var(--brand-radius-sm);
+        background: var(--brand-color-accent-primary-container);
+        color: var(--brand-color-accent-on-primary-container);
+
+        .overview-widget__caption,
+        .overview-widget__amount {
+            color: inherit;
+        }
     }
 
     @media (max-width: 839px) {
@@ -233,25 +238,6 @@
 }
 
 .monthly-expense-widget {
-    background:
-        radial-gradient(circle at 100% 100%, rgba(var(--v-theme-primary), 0.075), transparent 11rem),
-        linear-gradient(145deg, rgba(var(--v-theme-primary), 0.035), transparent 56%),
-        rgb(var(--v-theme-surface));
-
-    &::after {
-        position: absolute;
-        z-index: 0;
-        width: 9rem;
-        height: 9rem;
-        border-radius: 50%;
-        background: rgba(var(--v-theme-primary), 0.055);
-        content: '';
-        filter: blur(1.5rem);
-        inset-block-end: -4.5rem;
-        inset-inline-end: -3.5rem;
-        pointer-events: none;
-    }
-
     .monthly-expense-widget__content {
         position: relative;
         z-index: 2;
