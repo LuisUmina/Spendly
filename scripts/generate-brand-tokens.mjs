@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = path.resolve(scriptDirectory, '..');
-const sourceRelativePath = 'docs/brand-system/design-tokens.v3.generic.json';
+const sourceRelativePath = 'docs/solara/design-tokens.cobalt.json';
 const cssOutputRelativePath = 'src/styles/brand/tokens.generated.css';
 const typescriptOutputRelativePath = 'src/themes/brand-tokens.generated.ts';
 const supportedArguments = new Set(['--check']);
@@ -57,7 +57,7 @@ if (checkOnly) {
             throw error;
         }
 
-        if (currentContent !== output.content) {
+        if (currentContent.replace(/\r\n/g, '\n') !== output.content) {
             staleOutputs.push(output.relativePath);
         }
     }
@@ -88,7 +88,7 @@ if (checkOnly) {
             }
         }
 
-        if (currentContent !== output.content) {
+        if (currentContent?.replace(/\r\n/g, '\n') !== output.content) {
             await writeFile(output.path, output.content, 'utf8');
             console.log(`Generated ${output.relativePath}`);
         }
@@ -128,6 +128,15 @@ function validateSource(tokens) {
         assertContrast(theme, 'color.text.inverse', 'color.bg.inverse', 4.5, `${themeLabel} inverse text`);
         assertContrast(theme, 'color.border.focus', 'color.bg.canvas', 3, `${themeLabel} focus on canvas`);
         assertContrast(theme, 'color.border.focus', 'color.surface.default', 3, `${themeLabel} focus on surface`);
+        assertContrast(theme, 'color.border.focus', 'color.surface.raised', 3, `${themeLabel} focus on raised surface`);
+        assertContrast(theme, 'color.border.control', 'color.surface.raised', 3, `${themeLabel} control border on raised surface`);
+        assertContrast(theme, 'color.text.tertiary', 'color.surface.default', 4.5, `${themeLabel} supporting text on surface`);
+        assertContrast(theme, 'color.text.tertiary', 'color.surface.raised', 4.5, `${themeLabel} supporting text on raised surface`);
+        assertContrast(theme, 'color.accent.onPrimary', 'color.accent.primary', 4.5, `${themeLabel} primary action`);
+        assertContrast(theme, 'color.accent.onPrimaryContainer', 'color.accent.primaryContainer', 4.5, `${themeLabel} primary container`);
+        assertContrast(theme, 'color.accent.onSecondaryContainer', 'color.accent.secondaryContainer', 4.5, `${themeLabel} selected navigation`);
+        assertContrast(theme, 'color.financial.income', 'color.surface.default', 4.5, `${themeLabel} income amount`);
+        assertContrast(theme, 'color.financial.expense', 'color.surface.default', 4.5, `${themeLabel} expense amount`);
     }
 }
 

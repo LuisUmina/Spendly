@@ -1,6 +1,6 @@
 # Brand Token Runtime Layer
 
-`design-tokens.v3.generic.json` is the only hand-edited source for brand values. The runtime files derived from it are committed so the CSS and framework theme setup use the same versioned values without adding a token dependency.
+The runtime source is [the Solara Cobalt token file](../solara/design-tokens.cobalt.json), transcribed from the [approved visual guide](../solara/solara-c-v2-cobalt.html). `design-tokens.v3.generic.json` remains part of the historical brand system. Both generated runtime files are committed so CSS and framework configuration use the same versioned values without adding a dependency.
 
 ## Commands
 
@@ -14,7 +14,7 @@ Run both commands from the repository root. Generated files include their source
 - `src/styles/brand/tokens.generated.css` exposes CSS custom properties for light and dark colors and shadows, plus shared typography, spacing, radius, layout, motion, and component values.
 - `src/themes/brand-tokens.generated.ts` exposes structured theme and shared values for framework configuration that runs before application CSS is available.
 
-The CSS defines shared values on `:root`. Light values are available on `:root` and `.v-theme--light`; dark values override them on `:root.dark` and `.v-theme--dark`. Issue #1 does not import the CSS or TypeScript artifact, so it does not change the rendered application.
+The CSS defines shared values on `:root`. Light values are available on `:root` and `.v-theme--light`. Dark values override them on `:root.dark` and `.v-theme--dark`. LUI-14 leaves both artifacts unimported. LUI-15 and LUI-16 will connect their respective frameworks.
 
 ## Naming
 
@@ -31,7 +31,7 @@ Camel-case source keys become kebab-case CSS segments. The TypeScript exports re
 
 ## Theme and accessibility validation
 
-Generation fails when the light and dark theme paths differ or when their shadow roles do not match. It also checks primary text on canvas and default surfaces, inverse text on its intended background, and the focus color on canvas and default surfaces. Text pairs must meet a 4.5:1 contrast ratio and focus pairs must meet 3:1.
+Generation checks light/dark role parity and contrast for text, actions, selected navigation, focus, control borders, and default income and expense colors. Text pairs must meet 4.5:1, and focus and control borders must meet 3:1. Decorative dividers use a separate role. Chart palettes and user color preferences remain part of the existing app.
 
 ## Compatibility aliases
 

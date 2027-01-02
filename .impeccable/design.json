@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2027-01-01T20:11:56.604Z",
+  "title": "Design System: Solara C v2 — Cobalt",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-light": {
+        "role": "primary",
+        "displayName": "cobalt light",
+        "canonical": "#2549D4"
+      },
+      "cobalt-dark": {
+        "role": "primary",
+        "displayName": "cobalt dark",
+        "canonical": "#AAB9FF"
+      },
+      "canvas-light": {
+        "role": "neutral",
+        "displayName": "canvas light",
+        "canonical": "#F5F6F8"
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "canvas dark",
+        "canonical": "#111318"
+      },
+      "income-light": {
+        "role": "semantic",
+        "displayName": "income light",
+        "canonical": "#116044"
+      },
+      "income-dark": {
+        "role": "semantic",
+        "displayName": "income dark",
+        "canonical": "#84D8AD"
+      },
+      "expense-light": {
+        "role": "semantic",
+        "displayName": "expense light",
+        "canonical": "#A52F43"
+      },
+      "expense-dark": {
+        "role": "semantic",
+        "displayName": "expense dark",
+        "canonical": "#FFABB9"
+      }
+    },
+    "typographyMeta": {
+      "statistics-total": {
+        "displayName": "Statistics total",
+        "purpose": "Primary statistics total."
+      },
+      "mobile-total": {
+        "displayName": "Mobile total",
+        "purpose": "Mobile expense summary."
+      },
+      "summary-amount": {
+        "displayName": "Summary amount",
+        "purpose": "Tabular amount inside a summary card."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default copy and transaction content."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-light",
+        "value": "0 1px 2px #161B260D, 0 8px 24px #161B260A",
+        "purpose": "Subtle definition for light cards."
+      },
+      {
+        "name": "card-dark",
+        "value": "none",
+        "purpose": "Dark cards use tonal separation with a border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "theme-and-selection",
+        "value": "0ms",
+        "purpose": "Instant theme and selection changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "summary-columns",
+        "value": "1180px"
+      },
+      {
+        "name": "compact-layout",
+        "value": "700px"
+      },
+      {
+        "name": "compact-title",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "primary-button-light",
+      "description": "Solid cobalt with an explicit accessible label.",
+      "html": "<button type=\"button\" class=\"ds-action\">Add transaction</button>",
+      "css": ".ds-action { background: #2549D4; color: #FFFFFF; border: 0; border-radius: 12px; min-height: 44px; padding: 0 12px; font: 650 13px Roboto, \"Segoe UI\", system-ui, sans-serif; } .ds-action:hover { filter: brightness(.94); } .ds-action:focus-visible { outline: 2px solid #2549D4; outline-offset: 3px; }"
+    },
+    {
+      "name": "Dark primary action",
+      "kind": "button",
+      "refersTo": "primary-button-dark",
+      "description": "Light cobalt on the dark theme with a dark foreground.",
+      "html": "<button type=\"button\" class=\"ds-action\">Add transaction</button>",
+      "css": ".ds-action { background: #AAB9FF; color: #15235B; border: 0; border-radius: 12px; min-height: 44px; padding: 0 12px; font: 650 13px Roboto, \"Segoe UI\", system-ui, sans-serif; } .ds-action:hover { filter: brightness(.94); } .ds-action:focus-visible { outline: 2px solid #AAB9FF; outline-offset: 3px; }"
+    },
+    {
+      "name": "Search field",
+      "kind": "input",
+      "refersTo": "input-light",
+      "description": "Raised field with a control outline and visible focus.",
+      "html": "<label class=\"ds-label\">Transactions <input class=\"ds-input\" type=\"search\" placeholder=\"Search by name\"></label>",
+      "css": ".ds-label { display: grid; gap: 3px; color: #161B26; font: 600 12px Roboto, \"Segoe UI\", system-ui, sans-serif; } .ds-input { background: #E8ECF3; color: #161B26; border: 1px solid #68768C; border-radius: 8px; min-height: 40px; padding: 0 8px; } .ds-input::placeholder { color: #505C70; opacity: 1; } .ds-input:focus-visible { outline: 2px solid #2549D4; outline-offset: 3px; }"
+    },
+    {
+      "name": "Selected filter",
+      "kind": "chip",
+      "refersTo": "selected-chip-dark",
+      "description": "Highest dark surface with a cobalt selection outline.",
+      "html": "<button type=\"button\" class=\"ds-chip\" aria-pressed=\"true\">Income</button>",
+      "css": ".ds-chip { background: #303543; color: #F1F3F8; border: 1px solid #414959; box-shadow: inset 0 0 0 1px #AAB9FF; border-radius: 8px; padding: 6px 14px; font: 500 13px Roboto, \"Segoe UI\", system-ui, sans-serif; } .ds-chip:focus-visible { outline: 2px solid #AAB9FF; outline-offset: 3px; }"
+    },
+    {
+      "name": "Activity card",
+      "kind": "card",
+      "refersTo": "card-light",
+      "description": "Neutral light surface with a thin divider and subtle shadow.",
+      "html": "<article class=\"ds-card\"><strong class=\"ds-title\">Recent activity</strong><span class=\"ds-meta\">Utilities · Checking</span></article>",
+      "css": ".ds-card { display: grid; gap: 8px; background: #FFFFFF; color: #161B26; border: 1px solid color-mix(in srgb, #CCD3DF 72%, transparent); border-radius: 20px; padding: 20px; box-shadow: 0 1px 2px #161B260D, 0 8px 24px #161B260A; font: 400 14px/20px Roboto, \"Segoe UI\", system-ui, sans-serif; } .ds-title { font-size: 15px; font-weight: 650; } .ds-meta { color: #505C70; font-size: 12px; }"
+    },
+    {
+      "name": "Mobile expense summary",
+      "kind": "card",
+      "refersTo": "mobile-summary-dark",
+      "description": "Cobalt container with a prominent tabular expense total.",
+      "html": "<article class=\"ds-summary\"><span class=\"ds-label\">Total expenses · this month</span><strong class=\"ds-amount\">−S/ 1,045.00</strong></article>",
+      "css": ".ds-summary { display: grid; gap: 4px; background: #202D59; color: #DCE3FF; border: 1px solid #414959; border-radius: 24px; padding: 20px; font-family: Roboto, \"Segoe UI\", system-ui, sans-serif; } .ds-label { font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; } .ds-amount { font-size: clamp(30px, 10vw, 40px); line-height: 1.12; font-weight: 650; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Solara C v2 — Cobalt",
+    "overview": "Solara C v2 uses Material 3 tonal surfaces and reserves cobalt for primary actions, focus, selection, and the balance summary. Neutral surfaces leave room for the amounts and labels that people scan when reviewing their finances.\n\nThe [approved interactive guide](docs/solara/solara-c-v2-cobalt.html) takes precedence if anything conflicts. This document specifies the approved migration target. The [token source](docs/solara/design-tokens.cobalt.json) generates the shared CSS and TypeScript. Desktop and mobile still render their existing styles until their respective migrations.",
+    "keyCharacteristics": [
+      "Neutral paper and graphite surfaces with cobalt accents.",
+      "Tabular figures, concise transaction labels, and restrained elevation.",
+      "Matching semantic roles across light and dark."
+    ],
+    "rules": [],
+    "dos": [
+      "Do use cobalt for one clear primary action and a visible focus ring.",
+      "Do label financial amounts and preserve signs and user color preferences.",
+      "Do use tonal differences and borders to group content in dark mode."
+    ],
+    "donts": [
+      "Don't use the previous amber brand accent.",
+      "Don't treat a decorative divider as a control outline.",
+      "Don't infer a new chart, widget, or navigation behavior from the mockup."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "5d6dc621d3c9821c1975d2be572c3686af2af52d629749e0a7cba77611c03f09"
+  }
+}
